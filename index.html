@@ -185,6 +185,10 @@
     .checkout-row { display: flex; justify-content: space-between; gap: 12px; color: #d0cec4; font-size: 14px; }
     .total-row { border-top: 1px solid var(--line); padding-top: 12px; color: var(--yellow); font-size: 17px; font-weight: 900; }
     .notice { margin: 0; color: var(--muted); font-size: 12px; }
+    .payment-qr { display: grid; justify-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #141510; text-align: center; }
+    .payment-qr[hidden] { display: none; }
+    .payment-qr img { width: min(100%, 240px); border-radius: 8px; background: #fff; }
+    .payment-qr strong { color: var(--yellow); }
     .admin-banner { margin: 27px 0 23px; border: 1px solid rgba(245,215,53,.2); border-radius: 19px; padding: 24px; background: radial-gradient(ellipse at 100% 0, rgba(245,215,53,.1), transparent 40%), var(--panel); }
     .admin-banner-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .admin-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 18px 0 34px; }
@@ -219,6 +223,8 @@
     tr:last-child td { border-bottom: 0; }
     td { font-size: 13px; }
     .price-input { width: 94px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; background: #11120f; color: var(--ink); }
+    .menu-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .button.danger { border-color: rgba(240,78,66,.35); color: #ff8a80; }
     .save-note { color: var(--green); font-size: 12px; }
     .print-card { display: none; }
     @media (max-width: 760px) {
@@ -259,12 +265,14 @@
       .menu-card { min-height: 162px; }
     }
     @media print {
-      body * { visibility: hidden !important; }
-      .print-card, .print-card * { visibility: visible !important; }
-      .print-card { display: block; position: absolute; inset: 0 auto auto 0; width: 78mm; padding: 5mm; color: #111; background: #fff; font: 12px/1.45 ui-monospace, Consolas, monospace; }
-      .print-card h2 { margin: 0; font-size: 18px; text-align: center; }
-      .print-card p { margin: 3px 0; }
-      .print-rule { border-top: 1px dashed #333; margin: 8px 0; }
+      @page { margin: 0; }
+      body > :not(.print-card) { display: none !important; }
+      .print-card { display: block; width: min(76mm, 100%); padding: 2mm; color: #111; background: #fff; font: 10px/1.3 ui-monospace, Consolas, monospace; }
+      .print-card h2 { margin: 0; font-size: 14px; text-align: center; }
+      .print-card p { margin: 2px 0; }
+      .print-rule { border-top: 1px dashed #333; margin: 5px 0; }
+      .print-qr img { display: block; width: 24mm; height: 24mm; object-fit: contain; margin: 4px auto; }
+      .print-qr p { text-align: center; }
     }
   </style>
 </head>
@@ -375,6 +383,7 @@
     }
 
     function renderCustomer() {
+      if (!categories().includes(activeCategory)) activeCategory = "All";
       const visibleItems = state.menu.filter(item => activeCategory === "All" || item.category === activeCategory);
       app.innerHTML = `
         <section class="hero">
@@ -451,20 +460,25 @@
             <button class="button small green" type="submit">Save hours</button>
             <span class="save-note" id="hours-note" aria-live="polite"></span>
           </form>
-          <div class="table-wrap"><table><thead><tr><th>Menu item</th><th>Category</th><th>Price (€)</th><th>Update</th></tr></thead><tbody>
-            ${state.menu.map(item => `<tr><td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.category)}</td><td><input class="price-input" type="number" min="0.5" max="999" step="0.5" value="${Number(item.price).toFixed(2)}" aria-label="Price for ${escapeHtml(item.name)}" data-price-input="${escapeHtml(item.id)}"></td><td><button class="button small secondary" data-save-price="${escapeHtml(item.id)}">Save price</button></td></tr>`).join("")}
+          <div class="table-wrap"><table><thead><tr><th>Menu item</th><th>Category</th><th>Price (€)</th><th>Actions</th></tr></thead><tbody>
+            ${state.menu.map(item => `<tr><td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.category)}</td><td><input class="price-input" type="number" min="0.5" max="999" step="0.5" value="${Number(item.price).toFixed(2)}" aria-label="Price for ${escapeHtml(item.name)}" data-price-input="${escapeHtml(item.id)}"></td><td><div class="menu-actions"><button class="button small secondary" data-save-price="${escapeHtml(item.id)}">Save price</button><button class="button small secondary" data-edit-item="${escapeHtml(item.id)}">Edit</button><button class="button small danger" data-delete-item="${escapeHtml(item.id)}">Delete</button></div></td></tr>`).join("")}
           </tbody></table></div>
+        </section>
+        <section class="menu-control">
+          <div class="control-head"><div><div class="eyebrow">Grow your menu</div><h2>Add a deal or pizza</h2><div class="subheading">New items appear in the customer menu and are saved on this device.</div></div></div>
+          <button class="button" type="button" data-open-add-item>＋ Add a deal or pizza</button>
         </section>
       `;
     }
 
     function orderCard(order) {
       const statusClass = order.status === "Preparing" ? "preparing" : order.status === "Ready" ? "ready" : "";
+      const paymentStatus = order.paymentMethod === "QR" ? order.paymentStatus : "Cash on pickup / delivery";
       return `<article class="order-card">
         <div class="order-head"><div><div class="order-number">Order #${escapeHtml(order.number)} · ${escapeHtml(order.customer)}</div><div class="order-time">${escapeHtml(order.createdAt)}</div></div><span class="status ${statusClass}">${escapeHtml(order.status)}</span></div>
-        <div class="order-details"><div class="detail-box"><strong>Contact</strong>${escapeHtml(order.phone)}</div><div class="detail-box"><strong>${escapeHtml(order.type)}</strong>${order.type === "Delivery" ? `${escapeHtml(order.address)}<br>` : ""}${escapeHtml(order.note || "No special instructions")}</div></div>
+        <div class="order-details"><div class="detail-box"><strong>Contact</strong>${escapeHtml(order.phone)}</div><div class="detail-box"><strong>${escapeHtml(order.type)}</strong>${order.type === "Delivery" ? `${escapeHtml(order.address)}<br>` : ""}${escapeHtml(order.note || "No special instructions")}</div><div class="detail-box"><strong>Payment · ${escapeHtml(order.paymentMethod || "Cash")}</strong>${escapeHtml(paymentStatus)}</div></div>
         <ul class="order-items">${order.items.map(line => `<li>${line.quantity} × ${escapeHtml(line.name)} — ${money(line.price * line.quantity)}</li>`).join("")}</ul>
-        <div class="order-actions"><span class="order-total">${money(order.total)}</span><span style="flex:1"></span><button class="button small secondary" data-print="${escapeHtml(order.id)}">▣ Print</button>${order.status === "New" ? `<button class="button small green" data-prepare="${escapeHtml(order.id)}">Start preparing</button>` : order.status === "Preparing" ? `<button class="button small green" data-ready="${escapeHtml(order.id)}">Mark ready</button>` : ""}</div>
+        <div class="order-actions"><span class="order-total">${money(order.total)}</span><span style="flex:1"></span>${order.paymentMethod === "QR" && order.paymentStatus === "Awaiting verification" ? `<button class="button small secondary" data-confirm-payment="${escapeHtml(order.id)}">Confirm payment received</button>` : ""}<button class="button small secondary" data-print="${escapeHtml(order.id)}">▣ Print</button>${order.status === "New" ? `<button class="button small green" data-prepare="${escapeHtml(order.id)}">Start preparing</button>` : order.status === "Preparing" ? `<button class="button small green" data-ready="${escapeHtml(order.id)}">Mark ready</button>` : ""}</div>
       </article>`;
     }
 
@@ -480,20 +494,27 @@
           <label class="field">Order type<select name="type"><option>Takeaway</option><option>Delivery</option></select></label>
           <label class="field" id="delivery-field" hidden>Delivery address<input name="address" autocomplete="street-address" maxlength="120" placeholder="Street and house number"></label>
           <label class="field">Note for the kitchen (optional)<input name="note" maxlength="160" placeholder="Anything we should know?"></label>
-          <p class="notice">Demo order only — it will appear in the Admin demo tab on this device.</p>
+          <label class="field">Payment method<select name="paymentMethod"><option value="Cash">Cash on pickup / delivery</option><option value="QR">Pay by QR code</option></select></label>
+          <div class="payment-qr" id="payment-qr" hidden><img src="assets/payment-qr.jpeg" alt="Payment QR code"><strong>Scan to pay</strong><p class="notice">After paying, place your order. Payment is not verified automatically; call the restaurant if you need confirmation.</p></div>
+          <p class="notice">Preview only: orders are saved in this browser and are not sent to the restaurant.</p>
           <p class="notice" id="delivery-error" role="alert"></p>
-          <button class="button" type="submit">Place demo order · ${money(cartTotal())}</button>
+          <button class="button" type="submit">Place order · ${money(cartTotal())}</button>
         </form>
       </section></div>`;
     }
 
     function printOrder(order) {
-      printRoot.innerHTML = `<h2>ISTANBUL KEBAB PIZZA</h2><p style="text-align:center">Cannobio · New order</p><div class="print-rule"></div><p><strong>Order #${escapeHtml(order.number)}</strong></p><p>${escapeHtml(order.createdAt)}</p><p>${escapeHtml(order.customer)} · ${escapeHtml(order.phone)}</p><p>${escapeHtml(order.type)}</p>${order.type === "Delivery" ? `<p>Address: ${escapeHtml(order.address)}</p>` : ""}${order.note ? `<p>Note: ${escapeHtml(order.note)}</p>` : ""}<div class="print-rule"></div>${order.items.map(line => `<p>${line.quantity} × ${escapeHtml(line.name)} <span style="float:right">${money(line.price * line.quantity)}</span></p>`).join("")}<div class="print-rule"></div><p><strong>TOTAL <span style="float:right">${money(order.total)}</span></strong></p><p style="text-align:center;margin-top:12px">Thank you!</p>`;
+      printRoot.innerHTML = `<h2>ISTANBUL KEBAB PIZZA</h2><p style="text-align:center">Cannobio · New order</p><p style="text-align:center">☎ +39 344 660 7612</p><div class="print-rule"></div><p><strong>Order #${escapeHtml(order.number)}</strong></p><p>${escapeHtml(order.createdAt)}</p><p>${escapeHtml(order.customer)} · ${escapeHtml(order.phone)}</p><p>${escapeHtml(order.type)}</p><p>Payment: ${escapeHtml(order.paymentMethod || "Cash")} · ${escapeHtml(order.paymentStatus || "Due on pickup / delivery")}</p>${order.paymentMethod === "QR" ? `<div class="print-qr"><img src="assets/payment-qr.jpeg" alt="Payment QR code"><p>Scan to pay</p></div>` : ""}${order.type === "Delivery" ? `<p>Address: ${escapeHtml(order.address)}</p>` : ""}${order.note ? `<p>Note: ${escapeHtml(order.note)}</p>` : ""}<div class="print-rule"></div>${order.items.map(line => `<p>${line.quantity} × ${escapeHtml(line.name)} <span style="float:right">${money(line.price * line.quantity)}</span></p>`).join("")}<div class="print-rule"></div><p><strong>TOTAL <span style="float:right">${money(order.total)}</span></strong></p><p style="text-align:center;margin-top:12px">Thank you!</p>`;
       window.print();
     }
 
     document.addEventListener("click", event => {
-      const target = event.target.closest("button, [data-close-modal]");
+      const clickedElement = event.target;
+      if (clickedElement.matches(".modal-backdrop") || clickedElement.closest("button[data-close-modal], a[data-close-modal]")) {
+        modalRoot.innerHTML = "";
+        return;
+      }
+      const target = clickedElement.closest("button");
       if (!target) return;
       if (target.dataset.category) {
         activeCategory = target.dataset.category;
@@ -506,11 +527,56 @@
         return;
       }
       if (target.hasAttribute("data-checkout")) { showCheckout(); return; }
-      if (target.hasAttribute("data-close-modal")) { modalRoot.innerHTML = ""; return; }
+      if (target.hasAttribute("data-open-add-item")) {
+        modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="add-item-title">
+          <div class="modal-heading"><div><div class="eyebrow">Grow your menu</div><h2 id="add-item-title">Add a deal or pizza</h2></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+          <form id="add-item-form" class="form-grid">
+            <label class="field">Item type<select name="category" required><option value="Pizza">Pizza</option><option value="Deals">Deal</option></select></label>
+            <label class="field">Name<input name="name" required maxlength="70" placeholder="e.g. Family pizza deal"></label>
+            <label class="field">Description<input name="description" required maxlength="160" placeholder="Ingredients or what the deal includes"></label>
+            <label class="field">Price (€)<input name="price" type="number" min="0.5" max="999" step="0.5" required placeholder="e.g. 12.50"></label>
+            <button class="button" type="submit">Save menu item</button>
+          </form>
+        </section></div>`;
+        return;
+      }
+      if (target.dataset.editItem) {
+        const item = product(target.dataset.editItem);
+        if (!item) return;
+        const itemCategories = [...new Set([...categories().slice(1), "Pizza", "Deals"])];
+        modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-item-title">
+          <div class="modal-heading"><div><div class="eyebrow">Menu settings</div><h2 id="edit-item-title">Edit menu item</h2></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+          <form id="edit-item-form" class="form-grid" data-item-id="${escapeHtml(item.id)}">
+            <label class="field">Item type<select name="category" required>${itemCategories.map(category => `<option value="${escapeHtml(category)}" ${item.category === category ? "selected" : ""}>${escapeHtml(category === "Deals" ? "Deal" : category)}</option>`).join("")}</select></label>
+            <label class="field">Name<input name="name" required maxlength="70" value="${escapeHtml(item.name)}"></label>
+            <label class="field">Description<input name="description" required maxlength="160" value="${escapeHtml(item.description)}"></label>
+            <label class="field">Price (€)<input name="price" type="number" min="0.5" max="999" step="0.5" required value="${Number(item.price).toFixed(2)}"></label>
+            <button class="button" type="submit">Save changes</button>
+          </form>
+        </section></div>`;
+        return;
+      }
+      if (target.dataset.deleteItem) {
+        const item = product(target.dataset.deleteItem);
+        if (!item || !window.confirm(`Delete "${item.name}" from the menu?`)) return;
+        state.menu = state.menu.filter(menuItem => menuItem.id !== item.id);
+        persist();
+        renderAdmin();
+        return;
+      }
       if (target.dataset.prepare || target.dataset.ready) {
         const order = state.orders.find(item => item.id === (target.dataset.prepare || target.dataset.ready));
         if (order) {
           order.status = target.dataset.prepare ? "Preparing" : "Ready";
+          persist();
+          renderAdmin();
+        }
+        return;
+      }
+      if (target.dataset.confirmPayment) {
+        const order = state.orders.find(item => item.id === target.dataset.confirmPayment);
+        if (order && order.paymentMethod === "QR" && order.paymentStatus === "Awaiting verification") {
+          order.paymentStatus = "Confirmed by staff";
           persist();
           renderAdmin();
         }
@@ -538,6 +604,49 @@
     });
 
     document.addEventListener("submit", event => {
+      if (event.target.id === "edit-item-form") {
+        event.preventDefault();
+        const item = product(event.target.dataset.itemId);
+        if (!item) return;
+        const formData = new FormData(event.target);
+        const name = String(formData.get("name")).trim();
+        const description = String(formData.get("description")).trim();
+        const category = String(formData.get("category"));
+        const price = Number(formData.get("price"));
+        if (!name || !description || !categories().includes(category) || !Number.isFinite(price) || price < 0.5 || price > 999) {
+          event.target.reportValidity();
+          return;
+        }
+        item.name = name;
+        item.description = description;
+        item.category = category;
+        item.price = price;
+        persist();
+        modalRoot.innerHTML = "";
+        renderAdmin();
+        return;
+      }
+      if (event.target.id === "add-item-form") {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const name = String(formData.get("name")).trim();
+        const description = String(formData.get("description")).trim();
+        const category = String(formData.get("category"));
+        const price = Number(formData.get("price"));
+        if (!name || !description || !["Pizza", "Deals"].includes(category) || !Number.isFinite(price) || price < 0.5 || price > 999) {
+          event.target.reportValidity();
+          return;
+        }
+        let id;
+        do {
+          id = `menu-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        } while (state.menu.some(item => item.id === id));
+        state.menu.push({ id, name, description, category, price, icon: category === "Pizza" ? "🍕" : "⭐" });
+        persist();
+        modalRoot.innerHTML = "";
+        renderAdmin();
+        return;
+      }
       if (event.target.id === "order-form") {
         event.preventDefault();
         const formData = new FormData(event.target);
@@ -557,6 +666,8 @@
           type: orderType,
           address: String(formData.get("address") || "").trim(),
           note: String(formData.get("note")).trim(),
+          paymentMethod: String(formData.get("paymentMethod")),
+          paymentStatus: String(formData.get("paymentMethod")) === "QR" ? "Awaiting verification" : "Due on pickup / delivery",
           items: lines.map(line => ({ id: line.item.id, name: line.item.name, price: line.item.price, quantity: line.quantity })),
           total: cartTotal(),
           status: "New"
@@ -564,7 +675,7 @@
         state.orders.push(order);
         Object.keys(cart).forEach(id => delete cart[id]);
         persist();
-        modalRoot.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="eyebrow">Order received</div><h2 style="margin:8px 0">Grazie, ${escapeHtml(order.customer)}!</h2><p>Your demo order <strong>#${escapeHtml(order.number)}</strong> is in. Switch to the Admin demo tab to receive, print or start preparing it.</p><div class="hero-actions"><a class="button" href="#admin" data-close-modal>Open admin panel</a><a class="button secondary" href="#" data-close-modal>Back to menu</a></div></section></div>`;
+        modalRoot.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="eyebrow">Preview order created</div><h2 style="margin:8px 0">Grazie, ${escapeHtml(order.customer)}!</h2><p>Preview order <strong>#${escapeHtml(order.number)}</strong> was saved in this browser only. It has not been sent to the restaurant.${order.paymentMethod === "QR" ? " QR payment is awaiting staff verification; this preview cannot verify bank transfers." : ""}</p><div class="hero-actions"><a class="button" href="#admin" data-close-modal>Open admin preview</a><a class="button secondary" href="#" data-close-modal>Back to menu</a></div></section></div>`;
         renderCartBar();
         return;
       }
@@ -586,6 +697,9 @@
         addressField.hidden = !delivery;
         addressInput.required = delivery;
         document.getElementById("delivery-error").textContent = "";
+      }
+      if (event.target.name === "paymentMethod" && event.target.form && event.target.form.id === "order-form") {
+        document.getElementById("payment-qr").hidden = event.target.value !== "QR";
       }
     });
 
