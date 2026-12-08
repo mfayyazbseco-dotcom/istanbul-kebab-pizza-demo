@@ -48,11 +48,10 @@
       place-items: center;
       border: 1px solid rgba(245,215,53,.45);
       border-radius: 50%;
-      color: var(--yellow);
-      font-size: 23px;
-      background: #202019;
+      background: #fff8e9;
+      object-fit: cover;
     }
-    .brand-name { font-size: 15px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .brand-name { font-size: 15px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
     .brand-place { color: var(--muted); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
     .nav { display: flex; align-items: center; gap: 8px; }
     .nav-link {
@@ -62,10 +61,9 @@
       background: transparent;
       color: var(--muted);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
     }
     .nav-link.active, .nav-link:hover { border-color: var(--line); background: var(--panel-light); color: var(--ink); }
-    .nav-link.admin-link.active { color: var(--yellow); }
     .flag-line { height: 3px; background: linear-gradient(90deg, #17833b 0 33.3%, #f5f2e7 33.3% 66.6%, #e9433b 66.6%); }
     .hero {
       position: relative;
@@ -84,8 +82,8 @@
         linear-gradient(115deg, #1a1b17 35%, #11120f 100%);
     }
     .hero:after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg,#16833a 0 33%,#f4f0e2 33% 66%,#e8403b 66%); }
-    .eyebrow { color: var(--green); font-size: 12px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { max-width: 600px; margin: 11px 0 12px; font-size: clamp(36px, 5.2vw, 62px); line-height: 1.02; letter-spacing: -.045em; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 650; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { max-width: 600px; margin: 11px 0 12px; font-size: clamp(36px, 5.2vw, 62px); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
     h1 span { color: var(--yellow); }
     .hero-copy { max-width: 470px; color: #c5c3b9; font-size: 16px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
@@ -100,7 +98,7 @@
       padding: 10px 17px;
       background: var(--yellow);
       color: #191910;
-      font-weight: 850;
+      font-weight: 650;
       text-decoration: none;
       transition: transform .16s ease, filter .16s ease;
     }
@@ -120,13 +118,13 @@
     .info-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 48px; }
     .info-card { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 15px; padding: 15px 17px; background: var(--panel); }
     .info-icon { font-size: 23px; }
-    .info-title { font-weight: 800; }
+    .info-title { font-weight: 650; }
     .info-detail { color: var(--muted); font-size: 13px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
-    h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 600; letter-spacing: -.035em; }
     .subheading { margin-top: 4px; color: var(--muted); }
     .category-list { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 17px; scrollbar-width: thin; }
-    .category-button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: #191a16; color: #c1c0b6; font-weight: 700; }
+    .category-button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: #191a16; color: #c1c0b6; font-weight: 600; }
     .category-button.active { border-color: var(--yellow); background: rgba(245,215,53,.12); color: var(--yellow); }
     .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .menu-card {
@@ -138,13 +136,14 @@
       padding: 18px;
       background: linear-gradient(145deg, #20211c, #191a16);
     }
+    .food-photo { display: block; width: 100%; height: 150px; margin-bottom: 12px; border-radius: 11px; object-fit: cover; background: #141510; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .food-emoji { font-size: 26px; }
-    .price { color: var(--yellow); font-size: 18px; font-weight: 900; white-space: nowrap; }
-    .menu-card h3 { margin: 12px 0 4px; font-size: 16px; line-height: 1.25; }
+    .price { color: var(--yellow); font-size: 18px; font-weight: 700; white-space: nowrap; }
+    .menu-card h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 600; line-height: 1.25; }
     .menu-card p { margin: 0; color: var(--muted); font-size: 13px; }
     .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 16px; }
-    .tag { color: #9c9b91; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .tag { color: #9c9b91; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
     .original-menu { margin: 56px 0 50px; }
     .poster-frame { display: grid; place-items: center; margin-top: 17px; border: 1px solid var(--line); border-radius: 18px; padding: 12px; background: var(--panel); }
     .poster-frame img { display: block; width: min(100%, 900px); height: auto; border-radius: 10px; }
@@ -170,7 +169,7 @@
       backdrop-filter: blur(14px);
     }
     .cart-bar[hidden] { display: none; }
-    .cart-summary { font-weight: 850; }
+    .cart-summary { font-weight: 650; }
     .cart-summary small { display: block; color: var(--muted); font-weight: 500; }
     .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.72); }
     .modal-backdrop[hidden] { display: none; }
@@ -178,12 +177,15 @@
     .modal-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
     .icon-button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-light); color: var(--ink); font-size: 19px; }
     .form-grid { display: grid; gap: 13px; }
-    .field { display: grid; gap: 6px; color: #d7d5ca; font-size: 13px; font-weight: 700; }
+    .field { display: grid; gap: 6px; color: #d7d5ca; font-size: 13px; font-weight: 600; }
     .field input, .field select { width: 100%; min-height: 43px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #11120f; color: var(--ink); outline: none; }
     .field input:focus, .field select:focus { border-color: var(--green); }
+    .sauce-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #11120f; }
+    .sauce-option { display: flex; align-items: center; gap: 8px; min-height: 36px; border-radius: 8px; padding: 7px 9px; background: var(--panel-light); color: #d7d5ca; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sauce-option input { width: 16px; height: 16px; accent-color: var(--green); }
     .checkout-items { display: grid; gap: 9px; margin: 15px 0; }
     .checkout-row { display: flex; justify-content: space-between; gap: 12px; color: #d0cec4; font-size: 14px; }
-    .total-row { border-top: 1px solid var(--line); padding-top: 12px; color: var(--yellow); font-size: 17px; font-weight: 900; }
+    .total-row { border-top: 1px solid var(--line); padding-top: 12px; color: var(--yellow); font-size: 17px; font-weight: 700; }
     .notice { margin: 0; color: var(--muted); font-size: 12px; }
     .payment-qr { display: grid; justify-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #141510; text-align: center; }
     .payment-qr[hidden] { display: none; }
@@ -193,22 +195,22 @@
     .admin-banner-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .admin-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 18px 0 34px; }
     .stat-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--panel); }
-    .stat-value { color: var(--yellow); font-size: 26px; font-weight: 900; }
+    .stat-value { color: var(--yellow); font-size: 26px; font-weight: 700; }
     .stat-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
     .orders-list { display: grid; gap: 13px; }
     .order-card { border: 1px solid var(--line); border-radius: 16px; padding: 17px; background: var(--panel); }
     .order-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .order-number { font-weight: 900; }
+    .order-number { font-weight: 700; }
     .order-time { color: var(--muted); font-size: 12px; }
-    .status { display: inline-flex; border: 1px solid rgba(245,215,53,.25); border-radius: 99px; padding: 4px 9px; color: var(--yellow); font-size: 11px; font-weight: 850; text-transform: uppercase; }
+    .status { display: inline-flex; border: 1px solid rgba(245,215,53,.25); border-radius: 99px; padding: 4px 9px; color: var(--yellow); font-size: 11px; font-weight: 650; text-transform: uppercase; }
     .status.preparing { border-color: rgba(108,193,93,.3); color: var(--green); }
     .status.ready { border-color: rgba(89,176,224,.3); color: #7cc9ed; }
     .order-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
-    .detail-box { border-radius: 10px; padding: 10px; background: #141510; color: #c9c7bc; font-size: 13px; }
+    .detail-box { border-radius: 10px; padding: 10px; background: #141510; color: #c9c7bc; font-size: 13px; overflow-wrap: anywhere; }
     .detail-box strong { display: block; margin-bottom: 2px; color: #fff; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
     .order-items { margin: 0; padding-left: 19px; color: #d5d3c9; font-size: 13px; }
     .order-items li { margin: 3px 0; }
-    .order-total { color: var(--yellow); font-size: 17px; font-weight: 900; }
+    .order-total { color: var(--yellow); font-size: 17px; font-weight: 700; }
     .order-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 15px; }
     .empty-state { border: 1px dashed rgba(255,255,255,.18); border-radius: 16px; padding: 34px 20px; color: var(--muted); text-align: center; }
     .empty-icon { display: block; margin-bottom: 8px; font-size: 34px; }
@@ -217,7 +219,7 @@
     .hours-form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin: 18px 0; border-radius: 12px; padding: 13px; background: #141510; }
     .hours-form .field { min-width: 120px; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 630px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
     th { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
     tr:last-child td { border-bottom: 0; }
@@ -225,8 +227,23 @@
     .price-input { width: 94px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; background: #11120f; color: var(--ink); }
     .menu-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .button.danger { border-color: rgba(240,78,66,.35); color: #ff8a80; }
-    .save-note { color: var(--green); font-size: 12px; }
+    .admin-food-preview { display: block; width: 72px; height: 54px; margin-bottom: 7px; border-radius: 7px; object-fit: cover; background: #141510; }
+    .image-input { display: block; max-width: 175px; color: var(--muted); font-size: 11px; }
+    .save-note { display: block; min-height: 18px; margin-top: 4px; color: var(--green); font-size: 12px; }
+    .admin-notice { margin-top: 10px; }
+    .menu-control .field input[type="time"] { width: auto; }
+    .button.danger { background: #24251f; }
     .print-card { display: none; }
+    @media print {
+      @page { margin: 0; }
+      body > :not(.print-card) { display: none !important; }
+      .print-card { display: block; width: min(76mm, 100%); padding: 2mm; color: #111; background: #fff; font: 10px/1.3 ui-monospace, Consolas, monospace; }
+      .print-card h2 { margin: 0; font-size: 14px; text-align: center; }
+      .print-card p { margin: 2px 0; }
+      .print-rule { border-top: 1px dashed #333; margin: 5px 0; }
+      .print-qr img { display: block; width: 24mm; height: 24mm; object-fit: contain; margin: 4px auto; }
+      .print-qr p { text-align: center; }
+    }
     @media (max-width: 760px) {
       .shell { padding: 0 16px; }
       .topbar-inner { height: 68px; }
@@ -254,25 +271,16 @@
       .stat-value { font-size: 21px; }
       .stat-label { font-size: 10px; }
       .order-details { grid-template-columns: 1fr; }
+      .food-photo { height: 130px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 380px) {
       .shell { padding: 0 12px; }
       .brand { gap: 7px; }
-      .brand-mark { width: 34px; height: 34px; font-size: 19px; }
+      .brand-mark { width: 34px; height: 34px; }
       .nav-link { padding: 7px 8px; font-size: 11px; }
       .menu-grid { grid-template-columns: 1fr; }
       .menu-card { min-height: 162px; }
-    }
-    @media print {
-      @page { margin: 0; }
-      body > :not(.print-card) { display: none !important; }
-      .print-card { display: block; width: min(76mm, 100%); padding: 2mm; color: #111; background: #fff; font: 10px/1.3 ui-monospace, Consolas, monospace; }
-      .print-card h2 { margin: 0; font-size: 14px; text-align: center; }
-      .print-card p { margin: 2px 0; }
-      .print-rule { border-top: 1px dashed #333; margin: 5px 0; }
-      .print-qr img { display: block; width: 24mm; height: 24mm; object-fit: contain; margin: 4px auto; }
-      .print-qr p { text-align: center; }
     }
   </style>
 </head>
@@ -280,12 +288,12 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a class="brand" href="#" aria-label="Istanbul Kebab Pizza home">
-        <span class="brand-mark">🍕</span>
+        <img class="brand-mark" src="assets/istanbul-logo.jpeg" alt="">
         <span><span class="brand-name">Istanbul Kebab Pizza</span><br><span class="brand-place">Cannobio · Lake Maggiore</span></span>
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a class="nav-link" href="#">Order food</a>
-        <a class="nav-link admin-link" href="#admin">Admin demo</a>
+        <a class="nav-link admin-link" href="#admin">Admin</a>
       </nav>
     </div>
     <div class="flag-line"></div>
@@ -369,13 +377,22 @@
     const cartLines = () => Object.entries(cart).map(([id, quantity]) => ({ item: product(id), quantity })).filter(line => line.item);
     const cartCount = () => cartLines().reduce((sum, line) => sum + line.quantity, 0);
     const cartTotal = () => cartLines().reduce((sum, line) => sum + line.item.price * line.quantity, 0);
-    const isAdmin = () => location.hash === "#admin";
     const categories = () => ["All", ...new Set(state.menu.map(item => item.category))];
+    const categoryPhoto = category => ({
+      Pizza: "assets/food-pizza.jpg",
+      Kebab: "assets/food-kebab.jpg",
+      Burgers: "assets/food-burger.jpg",
+      Menus: "assets/food-menu.jpg",
+      "Chicken & sides": "assets/food-chicken.jpg",
+      Drinks: "assets/food-drinks.jpg",
+      Deals: "assets/food-menu.jpg"
+    })[category] || "assets/food-sides.jpg";
+    const itemPhoto = item => item.image || categoryPhoto(item.category);
+    const isAdmin = () => location.hash === "#admin";
 
     function render() {
       document.querySelectorAll(".nav-link").forEach(link => {
-        const selected = isAdmin() ? link.classList.contains("admin-link") : !link.classList.contains("admin-link");
-        link.classList.toggle("active", selected);
+        link.classList.toggle("active", isAdmin() ? link.classList.contains("admin-link") : !link.classList.contains("admin-link"));
       });
       if (isAdmin()) renderAdmin();
       else renderCustomer();
@@ -393,7 +410,7 @@
             <p class="hero-copy">Freshly prepared pizza, kebab and more. Order now for takeaway or local delivery.</p>
             <div class="hero-actions">
               <a class="button" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a>
-              <a class="button secondary" href="tel:+393446607612">☎ Call to order</a>
+              <a class="button secondary" href="tel:+393446607612">☎ Call to order · +39 344 660 7612</a>
             </div>
           </div>
           <div class="hero-art"><img class="hero-logo" src="assets/istanbul-logo.jpeg" alt="Istanbul Kebab Pizza Cannobio logo"></div>
@@ -408,6 +425,7 @@
           <div class="category-list" role="group" aria-label="Filter menu categories">${categories().map(category => `<button class="category-button ${activeCategory === category ? "active" : ""}" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("")}</div>
           <div class="menu-grid">${visibleItems.map(item => `
             <article class="menu-card">
+              <img class="food-photo" src="${escapeHtml(itemPhoto(item))}" alt="${escapeHtml(item.name)}" loading="lazy">
               <div class="card-top"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><span class="price">${money(item.price)}</span></div>
               <h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p>
               <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Add</button></div>
@@ -439,7 +457,7 @@
       app.innerHTML = `
         <section class="admin-banner">
           <div class="admin-banner-row">
-            <div><div class="eyebrow">Restaurant dashboard · demo</div><h1 style="font-size:clamp(30px,4vw,44px);margin:7px 0">Good evening, <span>Istanbul.</span></h1><p class="subheading" style="margin:0">New customer orders appear here instantly on this device.</p></div>
+            <div><div class="eyebrow">Restaurant dashboard</div><h1 style="font-size:clamp(30px,4vw,44px);margin:7px 0">Welcome, <span>Istanbul.</span></h1><p class="subheading" style="margin:0">Review incoming orders and manage menu photos.</p><p class="notice admin-notice">Local preview only: no login or server is configured. Orders and photos are stored in this browser, not shared across devices.</p></div>
             <a class="button secondary" href="#">↗ Open customer menu</a>
           </div>
         </section>
@@ -449,23 +467,24 @@
           <div class="stat-card"><div class="stat-value">${state.orders.length}</div><div class="stat-label">Total orders</div></div>
         </section>
         <section>
-          <div class="section-heading"><div><div class="eyebrow">Live order queue</div><h2>Incoming orders</h2></div></div>
-          ${state.orders.length ? `<div class="orders-list">${[...state.orders].reverse().map(orderCard).join("")}</div>` : `<div class="empty-state"><span class="empty-icon">🧾</span>No orders yet. Open the customer menu and place a test order.</div>`}
+          <div class="section-heading"><div><div class="eyebrow">Order queue</div><h2>Incoming orders</h2></div></div>
+          ${state.orders.length ? `<div class="orders-list">${[...state.orders].reverse().map(orderCard).join("")}</div>` : `<div class="empty-state"><span class="empty-icon">🧾</span>No orders yet.</div>`}
         </section>
         <section class="menu-control" id="menu-control">
-          <div class="control-head"><div><div class="eyebrow">Quick settings</div><h2>Menu edit control panel</h2><div class="subheading">Updates are saved automatically on this device.</div></div></div>
+          <div class="control-head"><div><div class="eyebrow">Owner settings</div><h2>Menu items &amp; food photos</h2><div class="subheading">Replace a photo whenever you like. Uploaded photos appear on the order page.</div></div></div>
           <form id="hours-form" class="hours-form">
             <label class="field">Takeaway opens<input type="time" name="opening" value="${escapeHtml(state.openingTime)}" required></label>
             <label class="field">Takeaway closes<input type="time" name="closing" value="${escapeHtml(state.closingTime)}" required></label>
             <button class="button small green" type="submit">Save hours</button>
             <span class="save-note" id="hours-note" aria-live="polite"></span>
           </form>
-          <div class="table-wrap"><table><thead><tr><th>Menu item</th><th>Category</th><th>Price (€)</th><th>Actions</th></tr></thead><tbody>
-            ${state.menu.map(item => `<tr><td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.category)}</td><td><input class="price-input" type="number" min="0.5" max="999" step="0.5" value="${Number(item.price).toFixed(2)}" aria-label="Price for ${escapeHtml(item.name)}" data-price-input="${escapeHtml(item.id)}"></td><td><div class="menu-actions"><button class="button small secondary" data-save-price="${escapeHtml(item.id)}">Save price</button><button class="button small secondary" data-edit-item="${escapeHtml(item.id)}">Edit</button><button class="button small danger" data-delete-item="${escapeHtml(item.id)}">Delete</button></div></td></tr>`).join("")}
+          <div class="table-wrap"><table><thead><tr><th>Menu item</th><th>Category</th><th>Price (€)</th><th>Food photo</th><th>Actions</th></tr></thead><tbody>
+            ${state.menu.map(item => `<tr><td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.category)}</td><td><input class="price-input" type="number" min="0.5" max="999" step="0.5" value="${Number(item.price).toFixed(2)}" aria-label="Price for ${escapeHtml(item.name)}" data-price-input="${escapeHtml(item.id)}"></td><td><img class="admin-food-preview" src="${escapeHtml(itemPhoto(item))}" alt=""><input class="image-input" type="file" accept="image/*" aria-label="Replace photo for ${escapeHtml(item.name)}" data-image-input="${escapeHtml(item.id)}"><span class="save-note" data-image-status="${escapeHtml(item.id)}" aria-live="polite"></span>${item.image ? `<button class="button small secondary" data-clear-image="${escapeHtml(item.id)}">Use default photo</button>` : ""}</td><td><div class="menu-actions"><button class="button small secondary" data-save-price="${escapeHtml(item.id)}">Save price</button><button class="button small secondary" data-edit-item="${escapeHtml(item.id)}">Edit</button><button class="button small danger" data-delete-item="${escapeHtml(item.id)}">Delete</button></div></td></tr>`).join("")}
           </tbody></table></div>
+          <p class="notice admin-notice">Use the Google Maps photos as a reference, then upload an image file from your device. <a href="https://maps.app.goo.gl/JFqRgNdDqbEngXR99" target="_blank" rel="noopener noreferrer">Open restaurant photos</a>.</p>
         </section>
         <section class="menu-control">
-          <div class="control-head"><div><div class="eyebrow">Grow your menu</div><h2>Add a deal or pizza</h2><div class="subheading">New items appear in the customer menu and are saved on this device.</div></div></div>
+          <div class="control-head"><div><div class="eyebrow">Grow your menu</div><h2>Add a deal or pizza</h2></div></div>
           <button class="button" type="button" data-open-add-item>＋ Add a deal or pizza</button>
         </section>
       `;
@@ -474,12 +493,72 @@
     function orderCard(order) {
       const statusClass = order.status === "Preparing" ? "preparing" : order.status === "Ready" ? "ready" : "";
       const paymentStatus = order.paymentMethod === "QR" ? order.paymentStatus : "Cash on pickup / delivery";
+      const sauces = Array.isArray(order.sauces) ? order.sauces : [];
       return `<article class="order-card">
         <div class="order-head"><div><div class="order-number">Order #${escapeHtml(order.number)} · ${escapeHtml(order.customer)}</div><div class="order-time">${escapeHtml(order.createdAt)}</div></div><span class="status ${statusClass}">${escapeHtml(order.status)}</span></div>
-        <div class="order-details"><div class="detail-box"><strong>Contact</strong>${escapeHtml(order.phone)}</div><div class="detail-box"><strong>${escapeHtml(order.type)}</strong>${order.type === "Delivery" ? `${escapeHtml(order.address)}<br>` : ""}${escapeHtml(order.note || "No special instructions")}</div><div class="detail-box"><strong>Payment · ${escapeHtml(order.paymentMethod || "Cash")}</strong>${escapeHtml(paymentStatus)}</div></div>
+        <div class="order-details"><div class="detail-box"><strong>Contact</strong>${escapeHtml(order.phone)}</div><div class="detail-box"><strong>${escapeHtml(order.type)}</strong>${order.type === "Delivery" ? `${escapeHtml(order.address)}<br>` : ""}${escapeHtml(order.note || "No special instructions")}</div><div class="detail-box"><strong>Salse</strong>${sauces.length ? escapeHtml(sauces.join(", ")) : "Nessuna salsa"}</div><div class="detail-box"><strong>Payment · ${escapeHtml(order.paymentMethod || "Cash")}</strong>${escapeHtml(paymentStatus)}</div></div>
         <ul class="order-items">${order.items.map(line => `<li>${line.quantity} × ${escapeHtml(line.name)} — ${money(line.price * line.quantity)}</li>`).join("")}</ul>
         <div class="order-actions"><span class="order-total">${money(order.total)}</span><span style="flex:1"></span>${order.paymentMethod === "QR" && order.paymentStatus === "Awaiting verification" ? `<button class="button small secondary" data-confirm-payment="${escapeHtml(order.id)}">Confirm payment received</button>` : ""}<button class="button small secondary" data-print="${escapeHtml(order.id)}">▣ Print</button>${order.status === "New" ? `<button class="button small green" data-prepare="${escapeHtml(order.id)}">Start preparing</button>` : order.status === "Preparing" ? `<button class="button small green" data-ready="${escapeHtml(order.id)}">Mark ready</button>` : ""}</div>
       </article>`;
+    }
+
+    function printOrder(order) {
+      const sauces = Array.isArray(order.sauces) ? order.sauces : [];
+      printRoot.innerHTML = `<h2>ISTANBUL KEBAB PIZZA</h2><p style="text-align:center">Cannobio · New order</p><p style="text-align:center">☎ +39 344 660 7612</p><div class="print-rule"></div><p><strong>Order #${escapeHtml(order.number)}</strong></p><p>${escapeHtml(order.createdAt)}</p><p>${escapeHtml(order.customer)} · ${escapeHtml(order.phone)}</p><p>${escapeHtml(order.type)}</p><p>Payment: ${escapeHtml(order.paymentMethod || "Cash")} · ${escapeHtml(order.paymentStatus || "Due on pickup / delivery")}</p>${order.paymentMethod === "QR" ? `<div class="print-qr"><img src="assets/payment-qr.jpeg" alt="Payment QR code"><p>Scan to pay</p></div>` : ""}${order.type === "Delivery" ? `<p>Address: ${escapeHtml(order.address)}</p>` : ""}<p>Salse: ${sauces.length ? escapeHtml(sauces.join(", ")) : "Nessuna"}</p>${order.note ? `<p>Note: ${escapeHtml(order.note)}</p>` : ""}<div class="print-rule"></div>${order.items.map(line => `<p>${line.quantity} × ${escapeHtml(line.name)} <span style="float:right">${money(line.price * line.quantity)}</span></p>`).join("")}<div class="print-rule"></div><p><strong>TOTAL <span style="float:right">${money(order.total)}</span></strong></p><p style="text-align:center;margin-top:12px">Thank you!</p>`;
+      window.print();
+    }
+
+    function showMenuItemForm(item) {
+      const editing = Boolean(item);
+      const menuCategories = [...new Set([...categories().slice(1), "Pizza", "Kebab", "Burgers", "Menus", "Chicken & sides", "Drinks", "Deals"])];
+      modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="menu-item-title">
+        <div class="modal-heading"><div><div class="eyebrow">Menu settings</div><h2 id="menu-item-title">${editing ? "Edit menu item" : "Add a deal or pizza"}</h2></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+        <form id="${editing ? "edit-item-form" : "add-item-form"}" class="form-grid"${editing ? ` data-item-id="${escapeHtml(item.id)}"` : ""}>
+          <label class="field">Item type<select name="category" required>${menuCategories.map(category => `<option value="${escapeHtml(category)}" ${editing && item.category === category ? "selected" : ""}>${escapeHtml(category)}</option>`).join("")}</select></label>
+          <label class="field">Name<input name="name" required maxlength="70" ${editing ? `value="${escapeHtml(item.name)}"` : 'placeholder="e.g. Family pizza deal"'}></label>
+          <label class="field">Description<input name="description" required maxlength="160" ${editing ? `value="${escapeHtml(item.description)}"` : 'placeholder="Ingredients or what the deal includes"' }></label>
+          <label class="field">Price (€)<input name="price" type="number" min="0.5" max="999" step="0.5" required ${editing ? `value="${Number(item.price).toFixed(2)}"` : 'placeholder="e.g. 12.50"' }></label>
+          <button class="button" type="submit">${editing ? "Save changes" : "Save menu item"}</button>
+        </form>
+      </section></div>`;
+    }
+
+    function imageDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read that image. Please try another file."));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error("That image could not be opened."));
+          image.onload = () => {
+            const scale = Math.min(1, 640 / image.naturalWidth, 480 / image.naturalHeight);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const context = canvas.getContext("2d");
+            if (!context) {
+              reject(new Error("Your browser could not prepare this image."));
+              return;
+            }
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            let quality = 0.76;
+            let data = canvas.toDataURL("image/jpeg", quality);
+            while (data.length > 180000 && quality > 0.45) {
+              quality -= 0.08;
+              data = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (data.length > 180000) {
+              reject(new Error("Please choose a smaller image (under about 130 KB after compression)."));
+              return;
+            }
+            resolve(data);
+          };
+          image.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function showCheckout() {
@@ -493,6 +572,16 @@
           <label class="field">Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+39 ..."></label>
           <label class="field">Order type<select name="type"><option>Takeaway</option><option>Delivery</option></select></label>
           <label class="field" id="delivery-field" hidden>Delivery address<input name="address" autocomplete="street-address" maxlength="120" placeholder="Street and house number"></label>
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend style="margin-bottom:6px">Salse (optional)</legend>
+            <div class="sauce-options">
+              <label class="sauce-option"><input type="checkbox" name="sauces" value="Salsa piccante"> Salsa piccante</label>
+              <label class="sauce-option"><input type="checkbox" name="sauces" value="Salsa yogurt"> Salsa yogurt</label>
+              <label class="sauce-option"><input type="checkbox" name="sauces" value="Salsa rosso / ketchup"> Salsa rosso / ketchup</label>
+              <label class="sauce-option"><input type="checkbox" name="sauces" value="Maionese"> Maionese</label>
+              <label class="sauce-option"><input type="checkbox" name="sauces" value="Cipolla"> Cipolla</label>
+            </div>
+          </fieldset>
           <label class="field">Note for the kitchen (optional)<input name="note" maxlength="160" placeholder="Anything we should know?"></label>
           <label class="field">Payment method<select name="paymentMethod"><option value="Cash">Cash on pickup / delivery</option><option value="QR">Pay by QR code</option></select></label>
           <div class="payment-qr" id="payment-qr" hidden><img src="assets/payment-qr.jpeg" alt="Payment QR code"><strong>Scan to pay</strong><p class="notice">After paying, place your order. Payment is not verified automatically; call the restaurant if you need confirmation.</p></div>
@@ -503,11 +592,6 @@
       </section></div>`;
     }
 
-    function printOrder(order) {
-      printRoot.innerHTML = `<h2>ISTANBUL KEBAB PIZZA</h2><p style="text-align:center">Cannobio · New order</p><p style="text-align:center">☎ +39 344 660 7612</p><div class="print-rule"></div><p><strong>Order #${escapeHtml(order.number)}</strong></p><p>${escapeHtml(order.createdAt)}</p><p>${escapeHtml(order.customer)} · ${escapeHtml(order.phone)}</p><p>${escapeHtml(order.type)}</p><p>Payment: ${escapeHtml(order.paymentMethod || "Cash")} · ${escapeHtml(order.paymentStatus || "Due on pickup / delivery")}</p>${order.paymentMethod === "QR" ? `<div class="print-qr"><img src="assets/payment-qr.jpeg" alt="Payment QR code"><p>Scan to pay</p></div>` : ""}${order.type === "Delivery" ? `<p>Address: ${escapeHtml(order.address)}</p>` : ""}${order.note ? `<p>Note: ${escapeHtml(order.note)}</p>` : ""}<div class="print-rule"></div>${order.items.map(line => `<p>${line.quantity} × ${escapeHtml(line.name)} <span style="float:right">${money(line.price * line.quantity)}</span></p>`).join("")}<div class="print-rule"></div><p><strong>TOTAL <span style="float:right">${money(order.total)}</span></strong></p><p style="text-align:center;margin-top:12px">Thank you!</p>`;
-      window.print();
-    }
-
     document.addEventListener("click", event => {
       const clickedElement = event.target;
       if (clickedElement.matches(".modal-backdrop") || clickedElement.closest("button[data-close-modal], a[data-close-modal]")) {
@@ -516,6 +600,68 @@
       }
       const target = clickedElement.closest("button");
       if (!target) return;
+      if (target.hasAttribute("data-open-add-item")) {
+        showMenuItemForm();
+        return;
+      }
+      if (target.dataset.editItem) {
+        const item = product(target.dataset.editItem);
+        if (item) showMenuItemForm(item);
+        return;
+      }
+      if (target.dataset.deleteItem) {
+        const item = product(target.dataset.deleteItem);
+        if (!item || !window.confirm(`Delete "${item.name}" from the menu?`)) return;
+        state.menu = state.menu.filter(menuItem => menuItem.id !== item.id);
+        persist();
+        renderAdmin();
+        return;
+      }
+      if (target.dataset.clearImage) {
+        const item = product(target.dataset.clearImage);
+        if (!item) return;
+        delete item.image;
+        persist();
+        renderAdmin();
+        return;
+      }
+      if (target.dataset.savePrice) {
+        const input = document.querySelector(`[data-price-input="${CSS.escape(target.dataset.savePrice)}"]`);
+        const item = product(target.dataset.savePrice);
+        if (!input || !item) return;
+        const value = Number(input.value);
+        if (!Number.isFinite(value) || value < 0.5 || value > 999) {
+          input.setCustomValidity("Enter a price between €0.50 and €999.");
+          input.reportValidity();
+          return;
+        }
+        input.setCustomValidity("");
+        item.price = value;
+        persist();
+        renderAdmin();
+        return;
+      }
+      if (target.dataset.prepare || target.dataset.ready) {
+        const order = state.orders.find(item => item.id === (target.dataset.prepare || target.dataset.ready));
+        if (!order) return;
+        order.status = target.dataset.prepare ? "Preparing" : "Ready";
+        persist();
+        renderAdmin();
+        return;
+      }
+      if (target.dataset.confirmPayment) {
+        const order = state.orders.find(item => item.id === target.dataset.confirmPayment);
+        if (!order || order.paymentMethod !== "QR" || order.paymentStatus !== "Awaiting verification") return;
+        order.paymentStatus = "Confirmed by staff";
+        persist();
+        renderAdmin();
+        return;
+      }
+      if (target.dataset.print) {
+        const order = state.orders.find(item => item.id === target.dataset.print);
+        if (order) printOrder(order);
+        return;
+      }
       if (target.dataset.category) {
         activeCategory = target.dataset.category;
         renderCustomer();
@@ -527,87 +673,14 @@
         return;
       }
       if (target.hasAttribute("data-checkout")) { showCheckout(); return; }
-      if (target.hasAttribute("data-open-add-item")) {
-        modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="add-item-title">
-          <div class="modal-heading"><div><div class="eyebrow">Grow your menu</div><h2 id="add-item-title">Add a deal or pizza</h2></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
-          <form id="add-item-form" class="form-grid">
-            <label class="field">Item type<select name="category" required><option value="Pizza">Pizza</option><option value="Deals">Deal</option></select></label>
-            <label class="field">Name<input name="name" required maxlength="70" placeholder="e.g. Family pizza deal"></label>
-            <label class="field">Description<input name="description" required maxlength="160" placeholder="Ingredients or what the deal includes"></label>
-            <label class="field">Price (€)<input name="price" type="number" min="0.5" max="999" step="0.5" required placeholder="e.g. 12.50"></label>
-            <button class="button" type="submit">Save menu item</button>
-          </form>
-        </section></div>`;
-        return;
-      }
-      if (target.dataset.editItem) {
-        const item = product(target.dataset.editItem);
-        if (!item) return;
-        const itemCategories = [...new Set([...categories().slice(1), "Pizza", "Deals"])];
-        modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-item-title">
-          <div class="modal-heading"><div><div class="eyebrow">Menu settings</div><h2 id="edit-item-title">Edit menu item</h2></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
-          <form id="edit-item-form" class="form-grid" data-item-id="${escapeHtml(item.id)}">
-            <label class="field">Item type<select name="category" required>${itemCategories.map(category => `<option value="${escapeHtml(category)}" ${item.category === category ? "selected" : ""}>${escapeHtml(category === "Deals" ? "Deal" : category)}</option>`).join("")}</select></label>
-            <label class="field">Name<input name="name" required maxlength="70" value="${escapeHtml(item.name)}"></label>
-            <label class="field">Description<input name="description" required maxlength="160" value="${escapeHtml(item.description)}"></label>
-            <label class="field">Price (€)<input name="price" type="number" min="0.5" max="999" step="0.5" required value="${Number(item.price).toFixed(2)}"></label>
-            <button class="button" type="submit">Save changes</button>
-          </form>
-        </section></div>`;
-        return;
-      }
-      if (target.dataset.deleteItem) {
-        const item = product(target.dataset.deleteItem);
-        if (!item || !window.confirm(`Delete "${item.name}" from the menu?`)) return;
-        state.menu = state.menu.filter(menuItem => menuItem.id !== item.id);
-        persist();
-        renderAdmin();
-        return;
-      }
-      if (target.dataset.prepare || target.dataset.ready) {
-        const order = state.orders.find(item => item.id === (target.dataset.prepare || target.dataset.ready));
-        if (order) {
-          order.status = target.dataset.prepare ? "Preparing" : "Ready";
-          persist();
-          renderAdmin();
-        }
-        return;
-      }
-      if (target.dataset.confirmPayment) {
-        const order = state.orders.find(item => item.id === target.dataset.confirmPayment);
-        if (order && order.paymentMethod === "QR" && order.paymentStatus === "Awaiting verification") {
-          order.paymentStatus = "Confirmed by staff";
-          persist();
-          renderAdmin();
-        }
-        return;
-      }
-      if (target.dataset.print) {
-        const order = state.orders.find(item => item.id === target.dataset.print);
-        if (order) printOrder(order);
-        return;
-      }
-      if (target.dataset.savePrice) {
-        const input = document.querySelector(`[data-price-input="${CSS.escape(target.dataset.savePrice)}"]`);
-        const item = product(target.dataset.savePrice);
-        const value = Number(input.value);
-        if (!Number.isFinite(value) || value < 0.5 || value > 999) {
-          input.setCustomValidity("Enter a price between €0.50 and €999.");
-          input.reportValidity();
-          return;
-        }
-        input.setCustomValidity("");
-        item.price = value;
-        persist();
-        renderAdmin();
-      }
     });
 
     document.addEventListener("submit", event => {
-      if (event.target.id === "edit-item-form") {
+      if (event.target.id === "edit-item-form" || event.target.id === "add-item-form") {
         event.preventDefault();
-        const item = product(event.target.dataset.itemId);
-        if (!item) return;
+        const editing = event.target.id === "edit-item-form";
+        const item = editing ? product(event.target.dataset.itemId) : null;
+        if (editing && !item) return;
         const formData = new FormData(event.target);
         const name = String(formData.get("name")).trim();
         const description = String(formData.get("description")).trim();
@@ -617,34 +690,30 @@
           event.target.reportValidity();
           return;
         }
-        item.name = name;
-        item.description = description;
-        item.category = category;
-        item.price = price;
+        if (editing) {
+          item.name = name;
+          item.description = description;
+          item.category = category;
+          item.price = price;
+        } else {
+          let id;
+          do {
+            id = `menu-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          } while (state.menu.some(menuItem => menuItem.id === id));
+          state.menu.push({ id, name, description, category, price, icon: category === "Pizza" ? "🍕" : category === "Kebab" ? "🥙" : category === "Burgers" ? "🍔" : "⭐" });
+        }
         persist();
         modalRoot.innerHTML = "";
         renderAdmin();
         return;
       }
-      if (event.target.id === "add-item-form") {
+      if (event.target.id === "hours-form") {
         event.preventDefault();
         const formData = new FormData(event.target);
-        const name = String(formData.get("name")).trim();
-        const description = String(formData.get("description")).trim();
-        const category = String(formData.get("category"));
-        const price = Number(formData.get("price"));
-        if (!name || !description || !["Pizza", "Deals"].includes(category) || !Number.isFinite(price) || price < 0.5 || price > 999) {
-          event.target.reportValidity();
-          return;
-        }
-        let id;
-        do {
-          id = `menu-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-        } while (state.menu.some(item => item.id === id));
-        state.menu.push({ id, name, description, category, price, icon: category === "Pizza" ? "🍕" : "⭐" });
+        state.openingTime = String(formData.get("opening"));
+        state.closingTime = String(formData.get("closing"));
         persist();
-        modalRoot.innerHTML = "";
-        renderAdmin();
+        document.getElementById("hours-note").textContent = "Saved";
         return;
       }
       if (event.target.id === "order-form") {
@@ -665,6 +734,7 @@
           phone: String(formData.get("phone")).trim(),
           type: orderType,
           address: String(formData.get("address") || "").trim(),
+          sauces: formData.getAll("sauces").map(value => String(value)),
           note: String(formData.get("note")).trim(),
           paymentMethod: String(formData.get("paymentMethod")),
           paymentStatus: String(formData.get("paymentMethod")) === "QR" ? "Awaiting verification" : "Due on pickup / delivery",
@@ -675,21 +745,46 @@
         state.orders.push(order);
         Object.keys(cart).forEach(id => delete cart[id]);
         persist();
-        modalRoot.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="eyebrow">Preview order created</div><h2 style="margin:8px 0">Grazie, ${escapeHtml(order.customer)}!</h2><p>Preview order <strong>#${escapeHtml(order.number)}</strong> was saved in this browser only. It has not been sent to the restaurant.${order.paymentMethod === "QR" ? " QR payment is awaiting staff verification; this preview cannot verify bank transfers." : ""}</p><div class="hero-actions"><a class="button" href="#admin" data-close-modal>Open admin preview</a><a class="button secondary" href="#" data-close-modal>Back to menu</a></div></section></div>`;
+        modalRoot.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="eyebrow">Preview order created</div><h2 style="margin:8px 0">Grazie, ${escapeHtml(order.customer)}!</h2><p>Preview order <strong>#${escapeHtml(order.number)}</strong> was saved in this browser only. It has not been sent to the restaurant.${order.paymentMethod === "QR" ? " Call the restaurant to confirm your payment." : ""}</p><div class="hero-actions"><a class="button" href="#admin" data-close-modal>View admin dashboard</a><a class="button secondary" href="#" data-close-modal>Back to menu</a></div></section></div>`;
         renderCartBar();
         return;
       }
-      if (event.target.id === "hours-form") {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        state.openingTime = String(formData.get("opening"));
-        state.closingTime = String(formData.get("closing"));
-        persist();
-        document.getElementById("hours-note").textContent = "Saved";
-      }
     });
 
-    document.addEventListener("change", event => {
+    document.addEventListener("change", async event => {
+      if (event.target.matches("[data-image-input]")) {
+        const input = event.target;
+        const item = product(input.dataset.imageInput);
+        const file = input.files && input.files[0];
+        const status = document.querySelector(`[data-image-status="${CSS.escape(input.dataset.imageInput)}"]`);
+        if (!item || !file || !status) return;
+        if (!file.type.startsWith("image/")) {
+          status.textContent = "Choose an image file.";
+          input.value = "";
+          return;
+        }
+        status.textContent = "Preparing photo…";
+        try {
+          const previousImage = item.image;
+          item.image = await imageDataUrl(file);
+          try {
+            persist();
+          } catch (error) {
+            if (previousImage) item.image = previousImage;
+            else delete item.image;
+            throw new Error("Could not save this photo in this browser. Try a smaller image or remove some saved photos.");
+          }
+          renderAdmin();
+          const updatedStatus = document.querySelector(`[data-image-status="${CSS.escape(input.dataset.imageInput)}"]`);
+          if (updatedStatus) updatedStatus.textContent = "Photo saved";
+        } catch (error) {
+          status.textContent = error.message || "Could not save this photo.";
+        } finally {
+          input.value = "";
+        }
+        return;
+      }
+
       if (event.target.name === "type" && event.target.form && event.target.form.id === "order-form") {
         const addressField = document.getElementById("delivery-field");
         const addressInput = addressField.querySelector("input");
@@ -704,6 +799,14 @@
     });
 
     window.addEventListener("hashchange", render);
+    window.addEventListener("storage", event => {
+      if (event.key !== storageKey) return;
+      const updatedState = event.newValue ? JSON.parse(event.newValue) : null;
+      if (!updatedState) return;
+      Object.assign(state, updatedState);
+      render();
+    });
+
     render();
   </script>
 </body>
