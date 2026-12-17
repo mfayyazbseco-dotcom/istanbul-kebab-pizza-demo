@@ -41,16 +41,7 @@
     }
     .topbar-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-mark {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border: 1px solid rgba(245,215,53,.45);
-      border-radius: 50%;
-      background: #fff8e9;
-      object-fit: cover;
-    }
+    .profile-logo { flex: 0 0 34px; width: 34px; height: 34px; border: 2px solid rgba(245,215,53,.65); border-radius: 50%; object-fit: cover; background: #fff8e9; }
     .brand-name { font-size: 15px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
     .brand-place { color: var(--muted); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
     .nav { display: flex; align-items: center; gap: 8px; }
@@ -106,6 +97,8 @@
     .button.secondary { border-color: var(--line); background: #24251f; color: var(--ink); }
     .button.green { background: var(--green); }
     .button.small { min-height: 36px; border-radius: 9px; padding: 7px 11px; font-size: 13px; }
+    .contact-links { display: grid; gap: 8px; }
+    .whatsapp-icon { width: 20px; height: 20px; flex: 0 0 20px; }
     .hero-art { display: grid; min-height: 270px; place-items: center; }
     .hero-logo {
       width: min(100%, 300px);
@@ -249,7 +242,6 @@
       .topbar-inner { height: 68px; }
       .brand-name { font-size: 12px; }
       .brand-place { font-size: 9px; }
-      .brand-mark { width: 39px; height: 39px; }
       .nav { gap: 3px; }
       .nav-link { padding: 8px 10px; font-size: 12px; }
       .hero { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; padding: 29px 23px 15px; }
@@ -277,7 +269,7 @@
     @media (max-width: 380px) {
       .shell { padding: 0 12px; }
       .brand { gap: 7px; }
-      .brand-mark { width: 34px; height: 34px; }
+      .profile-logo { width: 34px; height: 34px; }
       .nav-link { padding: 7px 8px; font-size: 11px; }
       .menu-grid { grid-template-columns: 1fr; }
       .menu-card { min-height: 162px; }
@@ -288,7 +280,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a class="brand" href="#" aria-label="Istanbul Kebab Pizza home">
-        <img class="brand-mark" src="assets/istanbul-logo.jpeg" alt="">
+        <img class="profile-logo" src="assets/istanbul-logo-new.jpeg" alt="">
         <span><span class="brand-name">Istanbul Kebab Pizza</span><br><span class="brand-place">Cannobio · Lake Maggiore</span></span>
       </a>
       <nav class="nav" aria-label="Main navigation">
@@ -410,10 +402,16 @@
             <p class="hero-copy">Freshly prepared pizza, kebab and more. Order now for takeaway or local delivery.</p>
             <div class="hero-actions">
               <a class="button" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a>
-              <a class="button secondary" href="tel:+393446607612">☎ Call to order · +39 344 660 7612</a>
+              <div class="contact-links">
+                <a class="button secondary" href="https://wa.me/393446607612" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp at +39 344 660 7612">
+                  <img class="whatsapp-icon" src="assets/whatsapp.png" alt="">
+                  +39 344 660 7612
+                </a>
+                <a class="button secondary" href="tel:+39323030544">&#9742; Call to order - +39 323 030544</a>
+              </div>
             </div>
           </div>
-          <div class="hero-art"><img class="hero-logo" src="assets/istanbul-logo.jpeg" alt="Istanbul Kebab Pizza Cannobio logo"></div>
+          <div class="hero-art"><img class="hero-logo" src="assets/istanbul-logo-new.jpeg" alt="Istanbul Kebab Pizza Cannobio logo"></div>
         </section>
         <section class="info-strip" aria-label="Restaurant information">
           <div class="info-card"><span class="info-icon">🕛</span><span><span class="info-title">Open every day</span><br><span class="info-detail">${escapeHtml(toDisplayTime(state.openingTime))} – ${escapeHtml(toDisplayTime(state.closingTime))}</span></span></div>
