@@ -2,3 +2,7 @@ CHANGE TITLE: Piatti category added to Order Panel (27 Dec 2026)
 - New separate "Piatti" button/category added, like Pizza and Burgers.
 - Added from menu photo: 19 Piatto Kebab, 21 Piatto Alette di Pollo, 22 Piatto Cotoletta, 23 Piatto Adana Kebab, 26 Piatto Falafel. All €12.00.
 - NOT added (no price on photo): 20 Piatto Kebab con Riso, 24 Piatto Mezza di Pollo Half, 25 Piatto Mezza di Pollo Full.
+
+CHANGE TITLE: Piatti dish images extracted from menu photo and added (27 Dec 2026)
+- Cropped each dish photo from the menu image and saved in assets/: piatto-kebab.jpg, piatto-alette.jpg, piatto-cotoletta.jpg, piatto-adana.jpg, piatto-falafel.jpg.
+- Each Piatti item now shows its own dish image in the Order Panel.
