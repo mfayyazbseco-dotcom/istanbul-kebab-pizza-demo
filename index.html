@@ -285,7 +285,7 @@
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a class="nav-link" href="#">Order food</a>
-        <a class="nav-link admin-link" href="#admin">Admin</a>
+        
       </nav>
     </div>
     <div class="flag-line"></div>
@@ -380,7 +380,8 @@
       Deals: "assets/food-menu.jpg"
     })[category] || "assets/food-sides.jpg";
     const itemPhoto = item => item.image || categoryPhoto(item.category);
-    const isAdmin = () => location.hash === "#admin";
+    const isAdmin = () => false;
+    if (location.hash === "#admin") location.replace("admin.html");
 
     function render() {
       document.querySelectorAll(".nav-link").forEach(link => {
@@ -743,7 +744,7 @@
         state.orders.push(order);
         Object.keys(cart).forEach(id => delete cart[id]);
         persist();
-        modalRoot.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="eyebrow">Preview order created</div><h2 style="margin:8px 0">Grazie, ${escapeHtml(order.customer)}!</h2><p>Preview order <strong>#${escapeHtml(order.number)}</strong> was saved in this browser only. It has not been sent to the restaurant.${order.paymentMethod === "QR" ? " Call the restaurant to confirm your payment." : ""}</p><div class="hero-actions"><a class="button" href="#admin" data-close-modal>View admin dashboard</a><a class="button secondary" href="#" data-close-modal>Back to menu</a></div></section></div>`;
+        modalRoot.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="eyebrow">Preview order created</div><h2 style="margin:8px 0">Grazie, ${escapeHtml(order.customer)}!</h2><p>Preview order <strong>#${escapeHtml(order.number)}</strong> was saved in this browser only. It has not been sent to the restaurant.${order.paymentMethod === "QR" ? " Call the restaurant to confirm your payment." : ""}</p><div class="hero-actions"><a class="button secondary" href="#" data-close-modal>Back to menu</a></div></section></div>`;
         renderCartBar();
         return;
       }
