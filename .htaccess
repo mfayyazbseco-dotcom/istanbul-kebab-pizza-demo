@@ -1,0 +1,12 @@
+# Config aur andar ki PHP files browser se direct na khulen
+# (api.php aur install.php inhein server ke andar se parh sakte hain)
+<FilesMatch "^(config\.php|istanbul-config\.php|config\.sample\.php|lib\.php|schema\.php|menu-seed\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Guides / notes agar galti se upload ho jayen to bhi public na hon
+<FilesMatch "\.(md|txt|log|env)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
