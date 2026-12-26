@@ -1,0 +1,14 @@
+Istanbul Kebab Pizza - Links
+
+Customer Order Panel:
+https://mfayyazbseco-dotcom.github.io/istanbul-kebab-pizza-demo/
+
+Admin Panel:
+https://mfayyazbseco-dotcom.github.io/istanbul-kebab-pizza-demo/admin.html
+
+GitHub Repository:
+https://github.com/mfayyazbseco-dotcom/istanbul-kebab-pizza-demo
+
+Hosting (Hostinger):
+Admin: https://personal-mediumorchid-guanaco-21.hostingersite.com/admin.html
+Customer: https://personal-mediumorchid-guanaco-21.hostingersite.com/
