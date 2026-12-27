@@ -39,3 +39,6 @@ CHANGE TITLE: Food placeholder exact reference shape (27 Dec 2026)
 
 CHANGE TITLE: Card layout exactly like reference - price upper-right, name left (27 Dec 2026)
 - Price upper-right corner, pizza/burger name on left beside image with price next to it, description below name, category and + Aggiungi button at bottom.
+
+CHANGE TITLE: Icon, name and price on top row like reference (27 Dec 2026)
+- Top row: food icon first, then item name, price directly opposite on right. Description below. Rest unchanged.
