@@ -123,7 +123,7 @@
     .category-button.active { border-color: var(--yellow); background: rgba(245,215,53,.12); color: var(--yellow); }
     .menu-grid.drinks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 760px; }
     .drinks-grid .menu-card { min-height: 0; padding: 10px; border-radius: 13px; }
-    .drinks-grid .food-photo { height: 72px; margin-bottom: 7px; border-radius: 8px; }
+    .drinks-grid .food-photo { aspect-ratio: 1 / 1; height: auto; margin-bottom: 7px; border-radius: 8px; }
     .drinks-grid .menu-card h3 { margin: 6px 0 2px; font-size: 13.5px; }
     .drinks-grid .menu-card p { font-size: 11.5px; }
     .drinks-grid .price { font-size: 15px; }
@@ -140,7 +140,7 @@
       padding: 18px;
       background: linear-gradient(145deg, #20211c, #191a16);
     }
-    .food-photo { display: block; width: 100%; height: 150px; margin-bottom: 12px; border-radius: 11px; object-fit: cover; background: #141510; }
+    .food-photo { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; margin-bottom: 12px; border-radius: 11px; object-fit: cover; object-position: center; background: #141510; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .food-emoji { font-size: 26px; }
     .price { color: var(--yellow); font-size: 18px; font-weight: 700; white-space: nowrap; }
