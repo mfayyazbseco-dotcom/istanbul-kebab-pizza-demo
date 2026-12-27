@@ -42,3 +42,6 @@ CHANGE TITLE: Card layout exactly like reference - price upper-right, name left 
 
 CHANGE TITLE: Icon, name and price on top row like reference (27 Dec 2026)
 - Top row: food icon first, then item name, price directly opposite on right. Description below. Rest unchanged.
+
+CHANGE TITLE: POS product cards match reference exactly - 108x108 image (27 Dec 2026)
+- Left image 108x108 square, rounded 11px, object-fit cover. Right: first row icon, name, price; description below; category and + Aggiungi at bottom.
