@@ -12,3 +12,6 @@ CHANGE TITLE: Drinks shown in a small separate column in Order Panel (27 Dec 202
 
 CHANGE TITLE: New Istanbul Kebab Pizza Cannobio logo replaces old logo (27 Dec 2026)
 - Fayyaz's new Pizza & Kebab logo applied in customer and admin panels; old logo removed from display.
+
+CHANGE TITLE: White circle/border removed around logo (27 Dec 2026)
+- Logo now shows simple, exactly as in Fayyaz's picture: no white ring, no border, no shadow.
