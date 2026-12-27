@@ -54,3 +54,6 @@ CHANGE TITLE: Icon, name, price and description brought to top of card (27 Dec 2
 
 CHANGE TITLE: Holder made very similar to reference holder (27 Dec 2026)
 - Dark card, 108px square image left, icon+name top, price upper-right yellow, Italian description, PIZZA tag bottom-left, yellow + Aggiungi bottom-right, 3-column grid.
+
+CHANGE TITLE: Icon, title, price, description at top of holder (27 Dec 2026)
+- Product image left; immediately beside it at the top: icon, title, price, description below them. Not at bottom of holder.
