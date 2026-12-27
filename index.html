@@ -130,6 +130,11 @@
     .drinks-grid .food-emoji { font-size: 18px; }
     .drinks-grid .card-bottom { padding-top: 9px; }
     @media (max-width: 700px) { .menu-grid.drinks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .menu-card { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: stretch; }
+    .menu-card .food-photo { width: 100%; height: 100%; min-height: 130px; aspect-ratio: auto; margin: 0; }
+    .card-body { display: flex; flex-direction: column; min-width: 0; }
+    .drinks-grid .menu-card { grid-template-columns: 1fr 2fr; }
+    .drinks-grid .food-photo { min-height: 84px; }
     .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .menu-card {
       display: flex;
@@ -439,9 +444,11 @@
           <div class="menu-grid ${activeCategory === "Drinks" ? "drinks-grid" : ""}">${visibleItems.map(item => `
             <article class="menu-card">
               <img class="food-photo" src="${escapeHtml(itemPhoto(item))}" alt="${escapeHtml(item.name)}" loading="lazy">
-              <div class="card-top"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><span class="price">${money(item.price)}</span></div>
-              <h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p>
-              <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Add</button></div>
+              <div class="card-body">
+                <div class="card-top"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><span class="price">${money(item.price)}</span></div>
+                <h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p>
+                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Add</button></div>
+              </div>
             </article>`).join("")}</div>
         </section>
         <section class="original-menu">
