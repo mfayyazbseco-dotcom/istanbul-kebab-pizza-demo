@@ -6,3 +6,9 @@ CHANGE TITLE: Piatti category added to Order Panel (27 Dec 2026)
 CHANGE TITLE: Piatti dish images extracted from menu photo and added (27 Dec 2026)
 - Cropped each dish photo from the menu image and saved in assets/: piatto-kebab.jpg, piatto-alette.jpg, piatto-cotoletta.jpg, piatto-adana.jpg, piatto-falafel.jpg.
 - Each Piatti item now shows its own dish image in the Order Panel.
+
+CHANGE TITLE: Drinks shown in a small separate column in Order Panel (27 Dec 2026)
+- Drinks button already existed; its cards are now compact: 4 small columns on desktop, 2 on mobile, smaller photos and text.
+
+CHANGE TITLE: New Istanbul Kebab Pizza Cannobio logo replaces old logo (27 Dec 2026)
+- Fayyaz's new Pizza & Kebab logo applied in customer and admin panels; old logo removed from display.
