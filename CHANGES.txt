@@ -33,3 +33,6 @@ CHANGE TITLE: Menu cards matched to Fayyaz screenshot design (27 Dec 2026)
 
 CHANGE TITLE: Product cards exact reference size/layout (27 Dec 2026)
 - Compact rectangular cards, 3-column grid, dark charcoal, rounded corners, square image left, name/description/category beside image, price upper-right, small yellow + Add bottom-right, consistent spacing. Card dimensions not increased.
+
+CHANGE TITLE: Food placeholder exact reference shape (27 Dec 2026)
+- Square 112x112 rounded placeholder on left of each card, exactly like reference image. No other shape.
