@@ -48,3 +48,6 @@ CHANGE TITLE: POS product cards match reference exactly - 108x108 image (27 Dec 
 
 CHANGE TITLE: Placeholders exactly like wireframe, Italian descriptions (27 Dec 2026)
 - Card: product image left, icon+name top, price upper-right, Italian description below, category bottom-left, + Aggiungi bottom-right. Nothing else changed.
+
+CHANGE TITLE: Icon, name, price and description brought to top of card (27 Dec 2026)
+- Top row icon + name + price at very top, description directly below.
