@@ -18,3 +18,6 @@ CHANGE TITLE: White circle/border removed around logo (27 Dec 2026)
 
 CHANGE TITLE: Food picture placeholder changed to 4:3 ratio (27 Dec 2026)
 - Menu food photos now use 4:3 aspect ratio (drinks 1:1) instead of long rectangular strip, so 1:1 and 4:3/3:4 pictures fit properly.
+
+CHANGE TITLE: Food pictures made horizontal long shape 16:9 (27 Dec 2026)
+- Fayyaz corrected: pictures were too vertical; now horizontal long shape (16:9) in order panel, drinks included.
