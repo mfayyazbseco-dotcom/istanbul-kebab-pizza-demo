@@ -30,3 +30,6 @@ CHANGE TITLE: Menu cards made horizontal long shape (27 Dec 2026)
 
 CHANGE TITLE: Menu cards matched to Fayyaz screenshot design (27 Dec 2026)
 - 3 horizontal cards per row on desktop (2 tablet, 1 mobile), square food image left, title and price on same line, Aggiungi button bottom right.
+
+CHANGE TITLE: Product cards exact reference size/layout (27 Dec 2026)
+- Compact rectangular cards, 3-column grid, dark charcoal, rounded corners, square image left, name/description/category beside image, price upper-right, small yellow + Add bottom-right, consistent spacing. Card dimensions not increased.
