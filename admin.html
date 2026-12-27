@@ -135,6 +135,14 @@
     .card-body { display: flex; flex-direction: column; min-width: 0; }
     .drinks-grid .menu-card { grid-template-columns: 1fr 2fr; }
     .drinks-grid .food-photo { min-height: 84px; }
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    @media (max-width: 600px) { .menu-grid { grid-template-columns: 1fr !important; } }
+    .menu-card { grid-template-columns: 108px 1fr; gap: 14px; padding: 14px; min-height: 0; }
+    .menu-card .food-photo { width: 108px; height: 108px; min-height: 0; border-radius: 12px; }
+    .card-top { align-items: center; }
+    .menu-card h3 { margin: 0; font-size: 15px; }
+    .card-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .menu-card {
       display: flex;
@@ -444,9 +452,8 @@
             <article class="menu-card">
               <img class="food-photo" src="${escapeHtml(itemPhoto(item))}" alt="${escapeHtml(item.name)}" loading="lazy">
               <div class="card-body">
-                <div class="card-top"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><span class="price">${money(item.price)}</span></div>
-                <h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p>
-                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Add</button></div>
+                <div class="card-title-row"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><h3>${escapeHtml(item.name)}</h3><span class="price">${money(item.price)}</span></div><p>${escapeHtml(item.description)}</p>
+                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Aggiungi</button></div>
               </div>
             </article>`).join("")}</div>
         </section>
@@ -504,7 +511,7 @@
         </section>
         <section class="menu-control">
           <div class="control-head"><div><div class="eyebrow">Grow your menu</div><h2>Add a deal or pizza</h2></div></div>
-          <button class="button" type="button" data-open-add-item>＋ Add a deal or pizza</button>
+          <button class="button" type="button" data-open-add-item>＋ Aggiungi a deal or pizza</button>
         </section>
       `;
     }
