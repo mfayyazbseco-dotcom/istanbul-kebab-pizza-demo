@@ -332,6 +332,31 @@
       .menu-grid { grid-template-columns: 1fr; }
       .menu-card { min-height: 162px; }
     }
+
+    /* CHANGE TITLE: Customer Order Panel — Product Holder Converted to Reference Design (31 Dec 2026)
+       Final holder rules: placed last so earlier base card styles cannot override them. */
+    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px; }
+    .menu-card { display: grid !important; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: start; min-height: 0; padding: 14px; background: #1a1b17; border: 1px solid #2c2d26; border-radius: 16px; }
+    .menu-card .food-photo { width: 108px; height: 108px; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; border-radius: 12px; }
+    .card-body { display: flex; flex-direction: column; min-width: 0; height: 100%; justify-content: flex-start; padding-top: 2px; }
+    .card-title-row { display: flex; align-items: flex-start; gap: 7px; flex-wrap: nowrap; margin-top: 0; min-height: 22px; }
+    .card-title-row .food-emoji { font-size: 16px; line-height: 1.2; }
+    .card-title-row h3 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.2; color: #f7f5ec; }
+    .card-title-row .price { margin-left: auto; font-size: 15px; font-weight: 700; color: #f5d735; white-space: nowrap; }
+    .card-body > p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #b9b8ad; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: auto; padding-top: 10px; }
+    .card-bottom .tag { color: #9c9b91; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .card-bottom .button.small { background: #f5e735; color: #11120f; border-radius: 9px; font-weight: 700; min-height: 34px; padding: 7px 12px; }
+    .menu-grid.drinks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px; max-width: 760px; }
+    .drinks-grid .menu-card { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 10px; border-radius: 13px; }
+    .drinks-grid .food-photo { width: 84px; height: 84px; min-height: 0; margin: 0; border-radius: 8px; }
+    @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr !important; gap: 10px; }
+      .menu-grid.drinks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .menu-card { grid-template-columns: 108px minmax(0, 1fr); gap: 12px; padding: 12px; min-height: 0; }
+      .menu-card .food-photo { width: 108px; height: 108px; }
+    }
   </style>
 </head>
 <body>
@@ -488,7 +513,7 @@
               <img class="food-photo" src="${escapeHtml(itemPhoto(item))}" alt="${escapeHtml(item.name)}" loading="lazy">
               <div class="card-body">
                 <div class="card-title-row"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><h3>${escapeHtml(item.name)}</h3><span class="price">${money(item.price)}</span></div><p>${escapeHtml(item.description)}</p>
-                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Aggiungi</button></div>
+                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">+ Aggiungi</button></div>
               </div>
             </article>`).join("")}</div>
         </section>
@@ -546,7 +571,7 @@
         </section>
         <section class="menu-control">
           <div class="control-head"><div><div class="eyebrow">Grow your menu</div><h2>Add a deal or pizza</h2></div></div>
-          <button class="button" type="button" data-open-add-item>＋ Aggiungi a deal or pizza</button>
+          <button class="button" type="button" data-open-add-item>+ Aggiungi a deal or pizza</button>
         </section>
       `;
     }
