@@ -467,7 +467,54 @@
       Drinks: "assets/food-drinks.jpg",
       Deals: "assets/food-menu.jpg"
     })[category] || "assets/food-sides.jpg";
-    const itemPhoto = item => item.image || categoryPhoto(item.category);
+    /* CHANGE TITLE: Customer Order Panel — Each Item Image Placed in Its Own Holder (1 Jan 2027) */
+    const itemImages = {
+      "margherita": "assets/menu/01-pizza-margherita.svg",
+      "kebab-pizza": "assets/menu/02-pizza-kebab-completo.svg",
+      "napoli": "assets/menu/03-pizza-napoli.svg",
+      "americana": "assets/menu/04-pizza-americana.svg",
+      "wurstel": "assets/menu/05-pizza-wurstel.svg",
+      "prima-amore": "assets/menu/06-pizza-prima-amore.svg",
+      "estate": "assets/menu/07-pizza-estate.svg",
+      "tonno": "assets/menu/08-pizza-tonno-e-cipolle.svg",
+      "mare": "assets/menu/09-pizza-mare.svg",
+      "four-cheese": "assets/menu/10-pizza-4-formaggi.svg",
+      "panino-kebab": "assets/menu/11-panino-kebab.svg",
+      "piadina-kebab": "assets/menu/12-piadina-kebab.svg",
+      "panino-falafel": "assets/menu/13-panino-falafel.svg",
+      "box-carne": "assets/menu/14-box-kebab-solo-carne.svg",
+      "box-completo": "assets/menu/15-box-kebab-completo.svg",
+      "piatto-kebab": "assets/menu/16-piatto-kebab.svg",
+      "piatto-falafel": "assets/menu/17-piatto-falafel.svg",
+      "burger-carne": "assets/menu/18-hamburger-carne.svg",
+      "burger-zinger": "assets/menu/19-hamburger-zinger.svg",
+      "burger-fish": "assets/menu/20-hamburger-fish.svg",
+      "menu-piadina": "assets/menu/21-menu-piadina-kebab.svg",
+      "menu-panino": "assets/menu/22-menu-panino-kebab.svg",
+      "menu-falafel": "assets/menu/23-menu-panino-falafel.svg",
+      "menu-burger-carne": "assets/menu/24-menu-hamburger-carne.svg",
+      "menu-burger-zinger": "assets/menu/25-menu-hamburger-zinger.svg",
+      "menu-burger-fish": "assets/menu/26-menu-hamburger-fish.svg",
+      "mezzo-pollo": "assets/menu/27-mezzo-pollo.svg",
+      "pollo-intero": "assets/menu/28-pollo-intero-normale.svg",
+      "pollo-patatine": "assets/menu/29-pollo-intero-con-patatine.svg",
+      "nuggets": "assets/menu/30-nuggets-8-pezzi.svg",
+      "potato-croquettes": "assets/menu/31-crocchette-di-patate-8-pezzi.svg",
+      "onion-rings": "assets/menu/32-onion-rings-8-pezzi.svg",
+      "crab-rings": "assets/menu/33-anelli-di-granchio-4-pezzi.svg",
+      "fried-calamari": "assets/menu/34-calamari-fritti-8-pezzi.svg",
+      "chicken-wings": "assets/menu/35-alette-di-pollo-4-pezzi.svg",
+      "fried-mozzarella": "assets/menu/36-mozzarelline-fritte-8-pezzi.svg",
+      "olive-ascolane": "assets/menu/37-olive-ascolane-8-pezzi.svg",
+      "fries-medium": "assets/menu/38-patatine-medio.svg",
+      "fries-large": "assets/menu/39-patatine-grandi.svg",
+      "mixed-salad": "assets/menu/40-insalata-mista.svg",
+      "drink": "assets/menu/41-bibita-in-lattina.svg",
+      "monster": "assets/menu/42-monster.svg",
+      "non-alcoholic-beer": "assets/menu/43-birra-analcolica.svg",
+      "water": "assets/menu/44-acqua-naturale-frizzante-50cl.svg"
+    };
+    const itemPhoto = item => itemImages[item.id] || item.image || categoryPhoto(item.category);
     const isAdmin = () => false;
     if (location.hash === "#admin") location.replace("admin.html");
 
