@@ -337,7 +337,9 @@
        Final holder rules: placed last so earlier base card styles cannot override them. */
     .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px; }
     .menu-card { display: grid !important; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: start; min-height: 0; padding: 14px; background: #1a1b17; border: 1px solid #2c2d26; border-radius: 16px; }
-    .menu-card .food-photo { width: 108px; height: 108px; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; border-radius: 12px; }
+    /* CHANGE TITLE: Customer Order Panel — Combo Picture Placed Inside Every Product Holder (31 Dec 2026)
+       Combo poster is portrait; object-position keeps fries box + Coca-Cola can inside the square holder. */
+    .menu-card .food-photo { width: 108px; height: 108px; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 68%; margin: 0; border-radius: 12px; }
     .card-body { display: flex; flex-direction: column; min-width: 0; height: 100%; justify-content: flex-start; padding-top: 2px; }
     .card-title-row { display: flex; align-items: flex-start; gap: 7px; flex-wrap: nowrap; margin-top: 0; min-height: 22px; }
     .card-title-row .food-emoji { font-size: 16px; line-height: 1.2; }
@@ -465,7 +467,9 @@
       Drinks: "assets/food-drinks.jpg",
       Deals: "assets/food-menu.jpg"
     })[category] || "assets/food-sides.jpg";
-    const itemPhoto = item => item.image || categoryPhoto(item.category);
+    /* CHANGE TITLE: Customer Order Panel — Combo Picture Placed Inside Every Product Holder (31 Dec 2026)
+       Every customer-panel holder shows the combo picture, whatever per-item image is saved. */
+    const itemPhoto = item => "assets/combo-menu-picture.svg";
     const isAdmin = () => false;
     if (location.hash === "#admin") location.replace("admin.html");
 
