@@ -554,10 +554,12 @@
       return Number.isNaN(parsed.getTime()) ? null : parsed;
     }
 
-    function todaySalesReport() {
-      const now = new Date();
-      const isToday = date => date && date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
-      const orders = state.orders.filter(order => !/cancel/i.test(String(order.status || "")) && isToday(orderDate(order)));
+    function salesReportForRange(start, endExclusive, title, periodLabel) {
+      const orders = state.orders.filter(order => {
+        if (/cancel/i.test(String(order.status || ""))) return false;
+        const date = orderDate(order);
+        return date && date >= start && date < endExclusive;
+      });
       const byName = new Map();
       state.menu.forEach(item => byName.set(item.name, { name: item.name, quantity: 0, revenue: 0 }));
       let itemsSold = 0;
@@ -572,11 +574,12 @@
       }));
       const rows = [...byName.values()].sort((a, b) => b.quantity - a.quantity || b.revenue - a.revenue || a.name.localeCompare(b.name));
       const revenue = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
-      const dateLabel = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      const subject = `Istanbul Kebab Pizza — Today Sales Report (${dateLabel})`;
+      const dateLabel = periodLabel;
+      const subject = `Istanbul Kebab Pizza — ${title} (${periodLabel})`;
       const lines = [
-        "ISTANBUL KEBAB PIZZA — TODAY SALES REPORT",
-        `Date: ${dateLabel}`,
+        `ISTANBUL KEBAB PIZZA — ${title.toUpperCase()}`,
+        `Period: ${periodLabel}`,
+        `Report generated: ${new Date().toLocaleString("en-GB")}`,
         "",
         `Total orders: ${orders.length}`,
         `Total items sold: ${itemsSold}`,
@@ -586,17 +589,50 @@
         "Rank | Item | Qty sold | Revenue",
         ...rows.map((row, index) => `${index + 1} | ${row.name} | ${row.quantity} | ${money(row.revenue)}`),
         "",
-        "Items with 0 qty were not sold today."
+        "Items with 0 qty were not sold in this period."
       ];
       return { orders, rows, itemsSold, revenue, dateLabel, subject, text: lines.join("\n") };
     }
 
-    function showTodaySales() {
-      const report = todaySalesReport();
+
+    function todaySalesReport() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const label = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      return salesReportForRange(start, end, "Today Sales Report", label);
+    }
+
+    function monthlySalesReport(monthValue) {
+      const now = new Date();
+      let year = now.getFullYear(), month = now.getMonth();
+      const match = /^(\d{4})-(\d{2})$/.exec(monthValue || "");
+      if (match) { year = Number(match[1]); month = Number(match[2]) - 1; }
+      const start = new Date(year, month, 1);
+      const monthEnd = new Date(year, month + 1, 1);
+      const isCurrentMonth = year === now.getFullYear() && month === now.getMonth();
+      const endExclusive = isCurrentMonth ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) : monthEnd;
+      const lastDay = new Date(endExclusive.getTime() - 86400000);
+      const fmt = date => date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      const monthName = start.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+      const label = `${monthName} (${fmt(start)} – ${fmt(lastDay)}${isCurrentMonth ? ", month to date" : ""})`;
+      const report = salesReportForRange(start, endExclusive, "Monthly Sales Report", label);
+      report.monthValue = `${year}-${String(month + 1).padStart(2, "0")}`;
+      return report;
+    }
+
+    let currentSalesReport = null;
+    let currentSalesKind = "today";
+
+    function showSalesReport(kind, monthValue) {
+      currentSalesKind = kind;
+      const report = kind === "monthly" ? monthlySalesReport(monthValue) : todaySalesReport();
+      currentSalesReport = report;
       modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="today-sales-title" style="width:min(100%,640px)">
-        <div class="modal-heading"><div><div class="eyebrow">Sales report</div><h2 id="today-sales-title" style="margin:4px 0">Today Sales</h2><p class="notice">${escapeHtml(report.dateLabel)} · Send to ${escapeHtml(SALES_REPORT_EMAIL)}</p></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+        <div class="modal-heading"><div><div class="eyebrow">Sales report</div><h2 id="today-sales-title" style="margin:4px 0">${kind === "monthly" ? "Monthly Sales" : "Today Sales"}</h2><p class="notice">${escapeHtml(report.dateLabel)} · Send to ${escapeHtml(SALES_REPORT_EMAIL)}</p></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
         <div class="sales-summary"><span>Orders: <strong>${report.orders.length}</strong></span><span>Items sold: <strong>${report.itemsSold}</strong></span><span>Revenue: <strong>${money(report.revenue)}</strong></span></div>
-        <p class="notice" style="margin-bottom:8px">Most sold at top, least sold at bottom. Items with 0 were not sold today.</p>
+        ${kind === "monthly" ? `<label class="field" style="margin-bottom:12px">Select month<input type="month" id="sales-month" value="${report.monthValue}" max="${new Date().toISOString().slice(0, 7)}"></label>` : ""}
+        <p class="notice" style="margin-bottom:8px">Most sold at top, least sold at bottom. Items with 0 were not sold in this period.</p>
         <div style="max-height:46vh;overflow:auto"><table class="sales-table"><thead><tr><th>Rank</th><th>Item</th><th class="num">Qty sold</th><th class="num">Revenue</th></tr></thead><tbody>
           ${report.rows.map((row, index) => `<tr${row.quantity === 0 ? ' class="zero-sale"' : ""}><td>${index + 1}</td><td>${escapeHtml(row.name)}</td><td class="num">${row.quantity}</td><td class="num">${money(row.revenue)}</td></tr>`).join("")}
         </tbody></table></div>
@@ -610,12 +646,12 @@
     }
 
     async function sendTodaySales(button) {
-      const report = todaySalesReport();
+      const report = currentSalesReport || todaySalesReport();
       const status = document.getElementById("sales-status");
       button.disabled = true;
       const originalText = button.textContent;
       button.textContent = "Sending…";
-      if (status) status.textContent = `Sending today's sales report to ${SALES_REPORT_EMAIL}…`;
+      if (status) status.textContent = `Sending sales report to ${SALES_REPORT_EMAIL}…`;
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${SALES_REPORT_EMAIL}`, {
           method: "POST",
@@ -644,11 +680,11 @@
     }
 
     function downloadTodaySales() {
-      const report = todaySalesReport();
+      const report = currentSalesReport || todaySalesReport();
       const blob = new Blob([report.text], { type: "text/plain;charset=utf-8" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `istanbul-today-sales-${new Date().toISOString().slice(0, 10)}.txt`;
+      link.download = `istanbul-${currentSalesKind}-sales-${new Date().toISOString().slice(0, 10)}.txt`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -662,7 +698,7 @@
         <section class="admin-banner">
           <div class="admin-banner-row">
             <div><div class="eyebrow">Restaurant dashboard</div><h1 style="font-size:clamp(30px,4vw,44px);margin:7px 0">Welcome, <span>Istanbul.</span></h1><p class="subheading" style="margin:0">Review incoming orders and manage menu photos.</p><p class="notice admin-notice">Local preview only: no login or server is configured. Orders and photos are stored in this browser, not shared across devices.</p></div>
-            <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center"><button class="button" type="button" data-today-sales>📧 Today Sales</button><a class="button secondary" href="#">↗ Open customer menu</a></div>
+            <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center"><button class="button" type="button" data-today-sales>📧 Today Sales</button><button class="button" type="button" data-monthly-sales>📅 Monthly Sales</button><a class="button secondary" href="#">↗ Open customer menu</a></div>
           </div>
         </section>
         <section class="admin-stats" aria-label="Order summary">
@@ -805,7 +841,11 @@
       const target = clickedElement.closest("button");
       if (!target) return;
       if (target.hasAttribute("data-today-sales")) {
-        showTodaySales();
+        showSalesReport("today");
+        return;
+      }
+      if (target.hasAttribute("data-monthly-sales")) {
+        showSalesReport("monthly");
         return;
       }
       if (target.hasAttribute("data-send-sales")) {
@@ -968,6 +1008,10 @@
     });
 
     document.addEventListener("change", async event => {
+      if (event.target.id === "sales-month") {
+        showSalesReport("monthly", event.target.value);
+        return;
+      }
       if (event.target.matches("[data-image-input]")) {
         const input = event.target;
         const item = product(input.dataset.imageInput);
