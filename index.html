@@ -514,13 +514,10 @@
       "non-alcoholic-beer": "assets/menu/43-birra-analcolica.svg",
       "water": "assets/menu/44-acqua-naturale-frizzante-50cl.svg"
     };
-    /* CHANGE TITLE: Customer Order Panel — €4 Deal Picture Adjusted in Every Holder (2 Jan 2027)
-       Fayyaz: "Adjust this deal into each placeholder. With 4 euro price."
-       Every holder shows the adjusted €4 deal picture (fries + Coca-Cola + Menue €4 badge).
-       Item names and prices are NOT changed. To undo, restore the line below:
-       const itemPhoto = item => itemImages[item.id] || item.image || categoryPhoto(item.category); */
-    const dealPhoto = "assets/deal-4euro.svg";
-    const itemPhoto = item => dealPhoto;
+    /* CHANGE TITLE: Customer Order Panel — Undo Deal Picture, Per-Item Images Restored (2 Jan 2027)
+       Fayyaz: "Undo deal picture" — exact pre-deal state restored: 44 named item images
+       in their own holders, 3 Piatti items keep their previous image. */
+    const itemPhoto = item => itemImages[item.id] || item.image || categoryPhoto(item.category);
     const isAdmin = () => false;
     if (location.hash === "#admin") location.replace("admin.html");
 
