@@ -332,6 +332,39 @@
       .menu-grid { grid-template-columns: 1fr; }
       .menu-card { min-height: 162px; }
     }
+
+    /* CHANGE TITLE: Holder fixed - icon, title, price, description beside image at top (28 Dec 2026)
+       Final holder rules: placed last so earlier base card styles cannot override them. */
+    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px; }
+    .menu-card { display: grid !important; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: start; min-height: 0; padding: 14px; background: #1a1b17; border: 1px solid #2c2d26; border-radius: 16px; }
+    .menu-card .food-photo { width: 108px; height: 108px; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; border-radius: 12px; }
+    .card-body { display: flex; flex-direction: column; min-width: 0; height: 100%; justify-content: flex-start; padding-top: 2px; }
+    .card-title-row { display: flex; align-items: flex-start; gap: 7px; flex-wrap: nowrap; margin-top: 0; min-height: 22px; }
+    .card-title-row .food-emoji { font-size: 16px; line-height: 1.2; }
+    .card-title-row h3 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.2; color: #f7f5ec; }
+    .card-title-row .price { margin-left: auto; font-size: 15px; font-weight: 700; color: #f5d735; white-space: nowrap; }
+    .card-body > p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #b9b8ad; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: auto; padding-top: 10px; }
+    .card-bottom .tag { color: #9c9b91; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .card-bottom .button.small { background: #f5e735; color: #11120f; border-radius: 9px; font-weight: 700; min-height: 34px; padding: 7px 12px; }
+    .menu-grid.drinks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px; max-width: 760px; }
+    .drinks-grid .menu-card { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 10px; border-radius: 13px; }
+    .drinks-grid .food-photo { width: 84px; height: 84px; min-height: 0; margin: 0; border-radius: 8px; }
+    @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr !important; gap: 10px; }
+      .menu-grid.drinks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .menu-card { grid-template-columns: 108px minmax(0, 1fr); gap: 12px; padding: 12px; min-height: 0; }
+      .menu-card .food-photo { width: 108px; height: 108px; }
+    }
+  
+    .sales-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; }
+    .sales-table th, .sales-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    .sales-table th { color: var(--yellow); }
+    .sales-table td.num, .sales-table th.num { text-align: right; }
+    .sales-table tr.zero-sale td { color: var(--muted); }
+    .sales-summary { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 14px; font-size: 15px; }
+    .sales-summary strong { color: var(--yellow); }
   </style>
 </head>
 <body>
@@ -487,7 +520,7 @@
               <img class="food-photo" src="${escapeHtml(itemPhoto(item))}" alt="${escapeHtml(item.name)}" loading="lazy">
               <div class="card-body">
                 <div class="card-title-row"><span class="food-emoji" aria-hidden="true">${escapeHtml(item.icon)}</span><h3>${escapeHtml(item.name)}</h3><span class="price">${money(item.price)}</span></div><p>${escapeHtml(item.description)}</p>
-                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">＋ Aggiungi</button></div>
+                <div class="card-bottom"><span class="tag">${escapeHtml(item.category)}</span><button class="button small" data-add="${escapeHtml(item.id)}">+ Aggiungi</button></div>
               </div>
             </article>`).join("")}</div>
         </section>
@@ -511,6 +544,117 @@
       if (count) cartBar.innerHTML = `<span class="cart-summary">${count} item${count === 1 ? "" : "s"} · ${money(cartTotal())}<small>Your order is ready when you are</small></span><button class="button" data-checkout>Checkout →</button>`;
     }
 
+
+    const SALES_REPORT_EMAIL = "Ranahammad7676@gmail.com";
+
+    function orderDate(order) {
+      const ts = parseInt(String(order.id || "").split("-")[0], 10);
+      if (Number.isFinite(ts) && ts > 946684800000) return new Date(ts);
+      const parsed = new Date(order.createdAt);
+      return Number.isNaN(parsed.getTime()) ? null : parsed;
+    }
+
+    function todaySalesReport() {
+      const now = new Date();
+      const isToday = date => date && date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+      const orders = state.orders.filter(order => !/cancel/i.test(String(order.status || "")) && isToday(orderDate(order)));
+      const byName = new Map();
+      state.menu.forEach(item => byName.set(item.name, { name: item.name, quantity: 0, revenue: 0 }));
+      let itemsSold = 0;
+      orders.forEach(order => (order.items || []).forEach(line => {
+        const quantity = Number(line.quantity) || 0;
+        const revenue = quantity * (Number(line.price) || 0);
+        itemsSold += quantity;
+        const row = byName.get(line.name) || { name: line.name, quantity: 0, revenue: 0 };
+        row.quantity += quantity;
+        row.revenue += revenue;
+        byName.set(line.name, row);
+      }));
+      const rows = [...byName.values()].sort((a, b) => b.quantity - a.quantity || b.revenue - a.revenue || a.name.localeCompare(b.name));
+      const revenue = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
+      const dateLabel = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const subject = `Istanbul Kebab Pizza — Today Sales Report (${dateLabel})`;
+      const lines = [
+        "ISTANBUL KEBAB PIZZA — TODAY SALES REPORT",
+        `Date: ${dateLabel}`,
+        "",
+        `Total orders: ${orders.length}`,
+        `Total items sold: ${itemsSold}`,
+        `Total sales revenue: ${money(revenue)}`,
+        "",
+        "ITEM RANKING (most sold at top, least sold at bottom)",
+        "Rank | Item | Qty sold | Revenue",
+        ...rows.map((row, index) => `${index + 1} | ${row.name} | ${row.quantity} | ${money(row.revenue)}`),
+        "",
+        "Items with 0 qty were not sold today."
+      ];
+      return { orders, rows, itemsSold, revenue, dateLabel, subject, text: lines.join("\n") };
+    }
+
+    function showTodaySales() {
+      const report = todaySalesReport();
+      modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="today-sales-title" style="width:min(100%,640px)">
+        <div class="modal-heading"><div><div class="eyebrow">Sales report</div><h2 id="today-sales-title" style="margin:4px 0">Today Sales</h2><p class="notice">${escapeHtml(report.dateLabel)} · Send to ${escapeHtml(SALES_REPORT_EMAIL)}</p></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+        <div class="sales-summary"><span>Orders: <strong>${report.orders.length}</strong></span><span>Items sold: <strong>${report.itemsSold}</strong></span><span>Revenue: <strong>${money(report.revenue)}</strong></span></div>
+        <p class="notice" style="margin-bottom:8px">Most sold at top, least sold at bottom. Items with 0 were not sold today.</p>
+        <div style="max-height:46vh;overflow:auto"><table class="sales-table"><thead><tr><th>Rank</th><th>Item</th><th class="num">Qty sold</th><th class="num">Revenue</th></tr></thead><tbody>
+          ${report.rows.map((row, index) => `<tr${row.quantity === 0 ? ' class="zero-sale"' : ""}><td>${index + 1}</td><td>${escapeHtml(row.name)}</td><td class="num">${row.quantity}</td><td class="num">${money(row.revenue)}</td></tr>`).join("")}
+        </tbody></table></div>
+        <p id="sales-status" class="notice" style="margin-top:14px" aria-live="polite"></p>
+        <div class="hero-actions" style="margin-top:14px">
+          <button class="button" type="button" data-send-sales>Send report by email</button>
+          <button class="button secondary" type="button" data-download-sales>Download report (.txt)</button>
+          <button class="button secondary" type="button" data-close-modal>Close</button>
+        </div>
+      </section></div>`;
+    }
+
+    async function sendTodaySales(button) {
+      const report = todaySalesReport();
+      const status = document.getElementById("sales-status");
+      button.disabled = true;
+      const originalText = button.textContent;
+      button.textContent = "Sending…";
+      if (status) status.textContent = `Sending today's sales report to ${SALES_REPORT_EMAIL}…`;
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${SALES_REPORT_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name: "Istanbul Kebab Pizza Admin",
+            _subject: report.subject,
+            message: report.text
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false || result.success === "false") throw new Error("Email service rejected the report.");
+        if (status) status.innerHTML = `✅ Report sent to <strong>${escapeHtml(SALES_REPORT_EMAIL)}</strong>. First time only: if no email arrives, open that Gmail inbox, click the FormSubmit activation link once, then press Send again.`;
+        button.textContent = "Sent ✓";
+      } catch (error) {
+        const mailto = `mailto:${SALES_REPORT_EMAIL}?subject=${encodeURIComponent(report.subject)}&body=${encodeURIComponent(report.text)}`;
+        if (status) status.innerHTML = `⚠️ Automatic sending failed. Opening your email app with the report ready — just press Send there. If it does not open, <a href="${mailto}">tap here</a>, or use Download report.`;
+        button.disabled = false;
+        button.textContent = originalText;
+        const link = document.createElement("a");
+        link.href = mailto;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+    }
+
+    function downloadTodaySales() {
+      const report = todaySalesReport();
+      const blob = new Blob([report.text], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `istanbul-today-sales-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+
     function renderAdmin() {
       const fresh = state.orders.filter(order => order.status === "New").length;
       const preparing = state.orders.filter(order => order.status === "Preparing").length;
@@ -518,7 +662,7 @@
         <section class="admin-banner">
           <div class="admin-banner-row">
             <div><div class="eyebrow">Restaurant dashboard</div><h1 style="font-size:clamp(30px,4vw,44px);margin:7px 0">Welcome, <span>Istanbul.</span></h1><p class="subheading" style="margin:0">Review incoming orders and manage menu photos.</p><p class="notice admin-notice">Local preview only: no login or server is configured. Orders and photos are stored in this browser, not shared across devices.</p></div>
-            <a class="button secondary" href="#">↗ Open customer menu</a>
+            <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center"><button class="button" type="button" data-today-sales>📧 Today Sales</button><a class="button secondary" href="#">↗ Open customer menu</a></div>
           </div>
         </section>
         <section class="admin-stats" aria-label="Order summary">
@@ -545,7 +689,7 @@
         </section>
         <section class="menu-control">
           <div class="control-head"><div><div class="eyebrow">Grow your menu</div><h2>Add a deal or pizza</h2></div></div>
-          <button class="button" type="button" data-open-add-item>＋ Aggiungi a deal or pizza</button>
+          <button class="button" type="button" data-open-add-item>+ Aggiungi a deal or pizza</button>
         </section>
       `;
     }
@@ -660,6 +804,18 @@
       }
       const target = clickedElement.closest("button");
       if (!target) return;
+      if (target.hasAttribute("data-today-sales")) {
+        showTodaySales();
+        return;
+      }
+      if (target.hasAttribute("data-send-sales")) {
+        sendTodaySales(target);
+        return;
+      }
+      if (target.hasAttribute("data-download-sales")) {
+        downloadTodaySales();
+        return;
+      }
       if (target.hasAttribute("data-open-add-item")) {
         showMenuItemForm();
         return;
